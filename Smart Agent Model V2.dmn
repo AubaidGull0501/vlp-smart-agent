@@ -621,11 +621,11 @@ else
       <contextEntry id="_57C75289-6B3C-4149-B33A-491CFBEC8692">
         <variable id="_55F9A595-D673-4B2B-8DBA-4070D098F250" name="CustomrEligibilityDT" typeRef="string" />
         <functionDefinition id="_32E23AB3-8278-4F0A-8941-7AEBA6DEB6FF" typeRef="string" kind="FEEL" label="CustomrEligibilityDT">
-          <formalParameter id="_5A057F3D-D71C-4C9B-B2EE-D95082577705" name="ApplicationAction" typeRef="string" />
+          <formalParameter id="_5A057F3D-D71C-4C9B-B2EE-D95082577705" name="ApplicationAction" typeRef="Any" />
           <formalParameter id="_260BE6EE-7137-490E-9266-FBA35DB73A17" name="DownPaymentAcceptability" typeRef="string" />
           <decisionTable id="_F92B267B-650A-4853-ACD7-E8F5918EB055" typeRef="string" hitPolicy="FIRST" label="Customer Eligibility">
             <input id="_F6016747-349C-4250-AAD4-A6D09930D2C7">
-              <inputExpression id="_09C62167-7EF1-465F-A035-6500103671CE" typeRef="string">
+              <inputExpression id="_09C62167-7EF1-465F-A035-6500103671CE" typeRef="Any">
                 <text>ApplicationAction</text>
               </inputExpression>
             </input>
@@ -656,10 +656,10 @@ else
       <contextEntry id="_4E00A1D2-D025-46CA-A60B-DD254320E4B8">
         <literalExpression id="_37CCADDF-810E-42E3-B313-DA4EC9199FAF" label="Customer Elegibility">
           <text>for element in 1..count(Down Payment Acceptability) return
-CustomrEligibilityDT(
-Application Action[element].Application Action,
-Down Payment Acceptability[element].Down Payment Acceptability)
-    </text>
+  CustomerEligibilityDT(
+    Application Action[element],
+    Down Payment Acceptability[element].Down Payment Acceptability
+  )</text>
         </literalExpression>
       </contextEntry>
     </context>
@@ -842,13 +842,13 @@ Down Payment Acceptability[element].Down Payment Acceptability)
           </kie:ComponentWidths>
           <kie:ComponentWidths dmnElementRef="_F92B267B-650A-4853-ACD7-E8F5918EB055">
             <kie:width>60</kie:width>
-            <kie:width>118</kie:width>
-            <kie:width>100</kie:width>
-            <kie:width>118</kie:width>
-            <kie:width>240</kie:width>
+            <kie:width>211</kie:width>
+            <kie:width>179</kie:width>
+            <kie:width>211</kie:width>
+            <kie:width>429</kie:width>
           </kie:ComponentWidths>
           <kie:ComponentWidths dmnElementRef="_37CCADDF-810E-42E3-B313-DA4EC9199FAF">
-            <kie:width>190</kie:width>
+            <kie:width>1132</kie:width>
           </kie:ComponentWidths>
           <kie:ComponentWidths dmnElementRef="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C">
             <kie:width>60</kie:width>
