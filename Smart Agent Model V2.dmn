@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" namespace="https://kie.org/dmn/_9C451B1B-E807-4D1B-980A-B2CC8DD6064F" id="_5FEDC4CC-9063-428E-B3A3-934B835CCD0B" name="DMN_20E2B48B-9C0F-43AF-87A1-1FD4A311AE0F">
+<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" xmlns:included0="https://kie.org/dmn/_AFFC82B1-C792-4A30-8082-82257934CCAE" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" namespace="https://kie.org/dmn/_9C451B1B-E807-4D1B-980A-B2CC8DD6064F" id="_5FEDC4CC-9063-428E-B3A3-934B835CCD0B" name="DMN_20E2B48B-9C0F-43AF-87A1-1FD4A311AE0F">
+  <import id="_564FF1F7-E635-4E0D-885F-ECBA6043DF86" name="Agent Next Best Question Service" importType="http://www.omg.org/spec/DMN/20180521/MODEL/" namespace="https://kie.org/dmn/_AFFC82B1-C792-4A30-8082-82257934CCAE" locationURI="./Agent Next Best Question.dmn" />
   <itemDefinition id="_558B1959-91EB-411D-AF17-65021B2A6B88" name="Car Inventory" isCollection="true" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
     <itemComponent id="_6A01B3BF-84AC-4148-9AA9-0B447AFB40AA" name="Applied Indicator" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
       <typeRef>boolean</typeRef>
@@ -611,9 +612,9 @@ else
     <informationRequirement id="_EA0C7101-4CE4-4DDC-AF2C-5BDF005D2EAD">
       <requiredDecision href="#_5FC8CBCC-E4DC-4404-AFC6-7D37A2A366F1" />
     </informationRequirement>
-    <knowledgeRequirement id="_F891755B-5686-41D3-85DA-F81CDC9E85C9">
-      <requiredKnowledge href="#_CD4D78C3-C0DE-40FB-A6A3-FD552566B239" />
-    </knowledgeRequirement>
+    <informationRequirement id="_86ECB04F-0FEE-426A-82B1-6EE4E42A261C">
+      <requiredDecision href="#_12A0F13B-DE6D-4F9A-939B-54063EB1BDC8" />
+    </informationRequirement>
     <context id="_650C302F-070A-4A34-810C-44A05C5D0AC2" typeRef="string" label="Customer Elegibility">
       <contextEntry id="_57C75289-6B3C-4149-B33A-491CFBEC8692">
         <variable id="_55F9A595-D673-4B2B-8DBA-4070D098F250" name="CustomrEligibilityDT" typeRef="string" />
@@ -654,7 +655,7 @@ else
         <literalExpression id="_37CCADDF-810E-42E3-B313-DA4EC9199FAF" label="Customer Elegibility">
           <text>for element in 1..count(Down Payment Acceptability) return
 CustomrEligibilityDT(
-Service To Call,
+Application Action[element].Application Action,
 Down Payment Acceptability[element].Down Payment Acceptability)
     </text>
         </literalExpression>
@@ -751,14 +752,18 @@ Down Payment Acceptability[element].Down Payment Acceptability)
       <requiredDecision href="#_F84B812E-D2B3-4D4C-A2DC-7022C3064750" />
     </informationRequirement>
   </decision>
-  <businessKnowledgeModel name="Service To Call" id="_CD4D78C3-C0DE-40FB-A6A3-FD552566B239">
-    <variable name="Service To Call" id="_6C08242E-E701-470E-AA8F-F698BF4DC5AC" typeRef="string" />
-    <encapsulatedLogic label="Service To Call" typeRef="string" id="_8348C923-3A20-416C-B25F-A4354BF4BDCF" kind="FEEL">
-      <literalExpression id="_F708A629-EBF1-4E43-98DC-2598668109DE" label="Return">
-        <text>&quot;Continue&quot;</text>
-      </literalExpression>
-    </encapsulatedLogic>
-  </businessKnowledgeModel>
+  <decision name="Agent Next Best Question" id="_12A0F13B-DE6D-4F9A-939B-54063EB1BDC8">
+    <variable name="Agent Next Best Question" id="_5E852E42-D361-4E3C-92B4-6BD3AD654F49" typeRef="Any" />
+    <informationRequirement id="_AD29F05C-E008-4E11-87AA-78C1C0673C47">
+      <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
+    </informationRequirement>
+    <knowledgeRequirement id="_B93B749F-EE6A-458E-8971-57A840BCB9A3">
+      <requiredKnowledge href="https://kie.org/dmn/_AFFC82B1-C792-4A30-8082-82257934CCAE#_2ABFF163-081C-47E2-9BD8-A7FF8A647969" />
+    </knowledgeRequirement>
+    <literalExpression id="_9BE2954A-70DF-461D-B943-DA9BF96CCD5B" typeRef="Any" label="Agent Next Best Question">
+      <text>Agent Next Best Question Service.Agent Next Best Question Service(Question Response:Question Response)</text>
+    </literalExpression>
+  </decision>
   <inputData name="Question Response" id="_429AD9DA-2FB1-4721-AC84-3245B6753C32">
     <variable name="Question Response" id="_5D11BA0C-9D3E-48F1-AB3E-C9DD744F2C56" typeRef="Question Response" />
   </inputData>
@@ -843,9 +848,6 @@ Down Payment Acceptability[element].Down Payment Acceptability)
           <kie:ComponentWidths dmnElementRef="_37CCADDF-810E-42E3-B313-DA4EC9199FAF">
             <kie:width>190</kie:width>
           </kie:ComponentWidths>
-          <kie:ComponentWidths dmnElementRef="_F708A629-EBF1-4E43-98DC-2598668109DE">
-            <kie:width>190</kie:width>
-          </kie:ComponentWidths>
           <kie:ComponentWidths dmnElementRef="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C">
             <kie:width>60</kie:width>
             <kie:width>334</kie:width>
@@ -853,6 +855,9 @@ Down Payment Acceptability[element].Down Payment Acceptability)
             <kie:width>180</kie:width>
             <kie:width>190</kie:width>
             <kie:width>262</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_9BE2954A-70DF-461D-B943-DA9BF96CCD5B">
+            <kie:width>1365</kie:width>
           </kie:ComponentWidths>
         </kie:ComponentsWidthsExtension>
       </di:extension>
@@ -874,9 +879,6 @@ Down Payment Acceptability[element].Down Payment Acceptability)
       <dmndi:DMNShape id="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" dmnElementRef="_5D97E501-20D8-4357-AEA8-DB1590510C1B" isCollapsed="false" isListedInputData="false">
         <dc:Bounds x="1140" y="640" width="160" height="80" />
       </dmndi:DMNShape>
-      <dmndi:DMNShape id="_2CAFA059-2867-4899-97A9-2222109595CD" dmnElementRef="_CD4D78C3-C0DE-40FB-A6A3-FD552566B239" isCollapsed="false" isListedInputData="false">
-        <dc:Bounds x="520" y="260" width="160" height="80" />
-      </dmndi:DMNShape>
       <dmndi:DMNShape id="_E80CCF75-7F1D-4835-B5A3-625471B111BD" dmnElementRef="_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4" isCollapsed="false" isListedInputData="false">
         <dc:Bounds x="700" y="260" width="160" height="80" />
       </dmndi:DMNShape>
@@ -897,6 +899,16 @@ Down Payment Acceptability[element].Down Payment Acceptability)
       </dmndi:DMNShape>
       <dmndi:DMNShape id="_CB659B84-A439-4427-A9F4-F1A3AFCCB63E" dmnElementRef="_963CF110-E66B-44D2-BC39-4CD6D3E70388" isCollapsed="false" isListedInputData="false">
         <dc:Bounds x="940" y="-140" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A13B7065-A48A-4805-B2AB-BBEEB17FF485" dmnElementRef="included0:_2ABFF163-081C-47E2-9BD8-A7FF8A647969" isCollapsed="true">
+        <dc:Bounds x="20" y="360" width="300" height="260" />
+        <dmndi:DMNDecisionServiceDividerLine id="_AA241523-485D-4A22-9E27-9C367D405738">
+          <di:waypoint x="20" y="520" />
+          <di:waypoint x="340" y="520" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_8978F781-DF78-4A6C-A6D8-60BF91406ABA" dmnElementRef="_12A0F13B-DE6D-4F9A-939B-54063EB1BDC8" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="520" y="260" width="160" height="80" />
       </dmndi:DMNShape>
       <dmndi:DMNEdge id="_368BA9B0-A413-4A96-836D-08C0128F386B" dmnElementRef="_C961221E-94AB-4CD7-8C3D-155391ED86A0" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_3D568EF4-47C6-4F8F-9E20-B2D2A043F946">
         <di:waypoint x="780" y="680" />
@@ -953,10 +965,6 @@ Down Payment Acceptability[element].Down Payment Acceptability)
         <di:waypoint x="780" y="300" />
         <di:waypoint x="420" y="100" />
       </dmndi:DMNEdge>
-      <dmndi:DMNEdge id="_52988644-4C79-48D8-84FF-0B819D22BC40" dmnElementRef="_F891755B-5686-41D3-85DA-F81CDC9E85C9" sourceElement="_2CAFA059-2867-4899-97A9-2222109595CD" targetElement="_D1315241-4497-4504-81BB-7008A492024E">
-        <di:waypoint x="600" y="300" />
-        <di:waypoint x="780" y="100" />
-      </dmndi:DMNEdge>
       <dmndi:DMNEdge id="_E96B8F43-DB09-4CB1-93B8-5A2926894AA8" dmnElementRef="_EA0C7101-4CE4-4DDC-AF2C-5BDF005D2EAD" sourceElement="_40D9A742-10A7-40BC-BFF6-FDDB95BEE047" targetElement="_D1315241-4497-4504-81BB-7008A492024E">
         <di:waypoint x="1040" y="300" />
         <di:waypoint x="780" y="100" />
@@ -986,6 +994,20 @@ Down Payment Acceptability[element].Down Payment Acceptability)
         <di:waypoint x="1220" y="100" />
         <di:waypoint x="1220" y="-100" />
         <di:waypoint x="1020" y="-100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_9A11AB3D-0DCB-415E-B8A9-8C12448C0524" dmnElementRef="_B93B749F-EE6A-458E-8971-57A840BCB9A3" sourceElement="_A13B7065-A48A-4805-B2AB-BBEEB17FF485" targetElement="_8978F781-DF78-4A6C-A6D8-60BF91406ABA">
+        <di:waypoint x="170" y="490" />
+        <di:waypoint x="600" y="400" />
+        <di:waypoint x="600" y="300" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1EA515A7-0AD0-4809-8EAF-64316327AAF9" dmnElementRef="_AD29F05C-E008-4E11-87AA-78C1C0673C47" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_8978F781-DF78-4A6C-A6D8-60BF91406ABA">
+        <di:waypoint x="780" y="680" />
+        <di:waypoint x="600" y="540" />
+        <di:waypoint x="600" y="300" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_625F2755-300B-40C7-B19C-2940CCF7B1D5" dmnElementRef="_86ECB04F-0FEE-426A-82B1-6EE4E42A261C" sourceElement="_8978F781-DF78-4A6C-A6D8-60BF91406ABA" targetElement="_D1315241-4497-4504-81BB-7008A492024E">
+        <di:waypoint x="600" y="300" />
+        <di:waypoint x="780" y="100" />
       </dmndi:DMNEdge>
     </dmndi:DMNDiagram>
   </dmndi:DMNDI>
