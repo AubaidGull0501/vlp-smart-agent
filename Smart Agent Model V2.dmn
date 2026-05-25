@@ -610,27 +610,27 @@ else
     </decisionTable>
   </decision>
   <decision name="Customer Elegibility" id="_8DF1ABD2-64A6-465B-A931-AB4CA12FFF34">
-    <variable name="Customer Elegibility" id="_493AA2C7-8FDB-47B0-8B19-E94DB66B0C7F" typeRef="string" />
+    <variable name="Customer Elegibility" id="_493AA2C7-8FDB-47B0-8B19-E94DB66B0C7F" typeRef="Any" />
     <informationRequirement id="_EA0C7101-4CE4-4DDC-AF2C-5BDF005D2EAD">
       <requiredDecision href="#_5FC8CBCC-E4DC-4404-AFC6-7D37A2A366F1" />
     </informationRequirement>
     <informationRequirement id="_86ECB04F-0FEE-426A-82B1-6EE4E42A261C">
       <requiredDecision href="#_12A0F13B-DE6D-4F9A-939B-54063EB1BDC8" />
     </informationRequirement>
-    <context id="_650C302F-070A-4A34-810C-44A05C5D0AC2" typeRef="string" label="Customer Elegibility">
+    <context id="_650C302F-070A-4A34-810C-44A05C5D0AC2" typeRef="Any" label="Customer Elegibility">
       <contextEntry id="_57C75289-6B3C-4149-B33A-491CFBEC8692">
-        <variable id="_55F9A595-D673-4B2B-8DBA-4070D098F250" name="CustomrEligibilityDT" typeRef="string" />
-        <functionDefinition id="_32E23AB3-8278-4F0A-8941-7AEBA6DEB6FF" typeRef="string" kind="FEEL" label="CustomrEligibilityDT">
+        <variable id="_55F9A595-D673-4B2B-8DBA-4070D098F250" name="CustomrEligibilityDT" typeRef="Any" />
+        <functionDefinition id="_32E23AB3-8278-4F0A-8941-7AEBA6DEB6FF" typeRef="Any" kind="FEEL" label="CustomrEligibilityDT">
           <formalParameter id="_5A057F3D-D71C-4C9B-B2EE-D95082577705" name="ApplicationAction" typeRef="Any" />
-          <formalParameter id="_260BE6EE-7137-490E-9266-FBA35DB73A17" name="DownPaymentAcceptability" typeRef="string" />
-          <decisionTable id="_F92B267B-650A-4853-ACD7-E8F5918EB055" typeRef="string" hitPolicy="FIRST" label="Customer Eligibility">
+          <formalParameter id="_260BE6EE-7137-490E-9266-FBA35DB73A17" name="DownPaymentAcceptability" typeRef="Any" />
+          <decisionTable id="_F92B267B-650A-4853-ACD7-E8F5918EB055" typeRef="Any" hitPolicy="FIRST" label="Customer Eligibility">
             <input id="_F6016747-349C-4250-AAD4-A6D09930D2C7">
               <inputExpression id="_09C62167-7EF1-465F-A035-6500103671CE" typeRef="Any">
                 <text>ApplicationAction</text>
               </inputExpression>
             </input>
             <input id="_69D98CDE-334B-4B3B-BC9A-EC0654222323">
-              <inputExpression id="_625BF048-3E30-40A1-AB31-2A373637D476" typeRef="string">
+              <inputExpression id="_625BF048-3E30-40A1-AB31-2A373637D476" typeRef="Any">
                 <text>DownPaymentAcceptability</text>
               </inputExpression>
             </input>
@@ -650,16 +650,29 @@ else
                 <text>// Your annotations here</text>
               </annotationEntry>
             </rule>
+            <rule id="_5BAC92C5-AD83-4CC9-AB90-0021C823B9A0">
+              <inputEntry id="_7B4C2E58-B86F-46AA-8502-91C0429DE634">
+                <text>-</text>
+              </inputEntry>
+              <inputEntry id="_45D8F99B-4F5C-4BAE-9AFF-6F869EC007B3">
+                <text>-</text>
+              </inputEntry>
+              <outputEntry id="_042864EE-ACD6-4AB1-AD0E-F023EA62B77F">
+                <text>&quot;Not Eligible&quot;</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
           </decisionTable>
         </functionDefinition>
       </contextEntry>
       <contextEntry id="_4E00A1D2-D025-46CA-A60B-DD254320E4B8">
         <literalExpression id="_37CCADDF-810E-42E3-B313-DA4EC9199FAF" label="Customer Elegibility">
           <text>for element in 1..count(Down Payment Acceptability) return
-  CustomerEligibilityDT(
-    Application Action[element],
-    Down Payment Acceptability[element].Down Payment Acceptability
-  )</text>
+CustomrEligibilityDT(
+    Agent Next Best Question.Application Action[element].Application Action,
+    Down Payment Acceptability[element].Down Payment Acceptability)</text>
         </literalExpression>
       </contextEntry>
     </context>
@@ -732,6 +745,23 @@ else
         </outputEntry>
         <outputEntry id="_5EFCAAC4-65FE-4776-A03D-815F195E9AA1">
           <text>&quot;Unfortunately the amount of the down payment is not adequate for the car you are interested in.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_0940924E-138A-4F0A-B10A-1B398D9237B7">
+        <inputEntry id="_57623BE8-1419-4087-907D-2D572D1510F1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_5114B675-E19C-4940-809B-7BE5F306784F">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_1C6F2069-4F1E-4143-9F25-FECCDD69DD64">
+          <text>&quot;continue&quot;</text>
+        </outputEntry>
+        <outputEntry id="_D2C97F9A-1DF1-40D9-A0A7-E64F79D086BE">
+          <text>&quot;-&quot;</text>
         </outputEntry>
         <annotationEntry>
           <text></text>
