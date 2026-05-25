@@ -380,8 +380,10 @@ else
                 <text>DownPaymentAcceptability</text>
               </inputExpression>
             </input>
-            <output id="_8F2E5683-FE13-4FA6-BAD8-5B7ED641FB9E" name="Approval Indicator" typeRef="boolean" />
+            <output id="_8F2E5683-FE13-4FA6-BAD8-5B7ED641FB9E" name="Applied Indicator" typeRef="boolean" />
             <output id="_AA352048-C5B8-4862-82D0-458CB35945F4" name="Upsell Downsell" typeRef="string" />
+            <output id="_35D4488D-E5D5-44A1-9278-3387898E45B5" name="Car ID" typeRef="string" />
+            <output id="_B4480B5D-6E3E-4EA9-98A1-C842C4E86058" name="Car Price" typeRef="number" />
             <annotation name="Annotations" />
             <rule id="_AEBAA66B-6831-44B9-B87D-6E15C1CA7517">
               <inputEntry id="_C30289FF-78DB-42BE-B144-4851BC7AF59A">
@@ -404,6 +406,12 @@ else
               </outputEntry>
               <outputEntry id="_FE6EC9A5-0928-40E6-A359-7F7330F2D7FC">
                 <text>&quot;Match&quot;</text>
+              </outputEntry>
+              <outputEntry id="_13B10FC7-D389-461D-9F3B-F2BA12AE91F7">
+                <text>VehicleCarID</text>
+              </outputEntry>
+              <outputEntry id="_E0D198E4-1443-4A20-B4D2-10B601FB1A25">
+                <text>VehicleCarPrice</text>
               </outputEntry>
               <annotationEntry>
                 <text>// Your annotations here</text>
@@ -431,6 +439,12 @@ else
               <outputEntry id="_1E871CCA-E447-4E38-90E9-5CD5183D5104">
                 <text>&quot;Downsell&quot;</text>
               </outputEntry>
+              <outputEntry id="_B0DBF246-98BE-4642-A841-FD44B01CEDD2">
+                <text>VehicleCarID</text>
+              </outputEntry>
+              <outputEntry id="_5BF1C062-1323-4F74-8AAB-D42D8BED0734">
+                <text>VehicleCarPrice</text>
+              </outputEntry>
               <annotationEntry>
                 <text></text>
               </annotationEntry>
@@ -456,6 +470,12 @@ else
               </outputEntry>
               <outputEntry id="_1A7C8396-B1CF-49ED-AB57-D9D1EAD3AFCE">
                 <text>&quot;Upsell&quot;</text>
+              </outputEntry>
+              <outputEntry id="_4EA0B0CE-7950-4B0B-93E7-0051268DD35B">
+                <text>VehicleCarID</text>
+              </outputEntry>
+              <outputEntry id="_65F31F15-B972-42B3-8E2C-24982E243306">
+                <text>VehicleCarPrice</text>
               </outputEntry>
               <annotationEntry>
                 <text></text>
@@ -770,7 +790,7 @@ CustomrEligibilityDT(
     </decisionTable>
   </decision>
   <decision name="Smart Agent Output" id="_963CF110-E66B-44D2-BC39-4CD6D3E70388">
-    <variable name="Smart Agent Output" id="_0D28F1A9-FF93-4FDA-A297-5D52E69ED1BF" />
+    <variable name="Smart Agent Output" id="_0D28F1A9-FF93-4FDA-A297-5D52E69ED1BF" typeRef="Any" />
     <informationRequirement id="_1F043286-A455-44E1-88F8-5B651BA3B79A">
       <requiredDecision href="#_56233749-DE10-4FC4-B147-1A256C689F8D" />
     </informationRequirement>
@@ -783,6 +803,110 @@ CustomrEligibilityDT(
     <informationRequirement id="_9046816B-5A7E-47BD-BF0D-3A063F62FB19">
       <requiredDecision href="#_F84B812E-D2B3-4D4C-A2DC-7022C3064750" />
     </informationRequirement>
+    <literalExpression id="_D981AFA8-246A-454E-8CA8-6101BA4513CF" typeRef="Any" label="Smart Agent Output">
+      <text>if Approval Type = &quot;Reject&quot; and Car Approval List[1].Applied Indicator = true
+then
+{
+  Approval : &quot;Decline&quot;,
+  Applied Indicator : true,
+  Car Price : Car Approval List[1].Car Price,
+  Car ID : Car Approval List[1].Car ID,
+  Upsell Downsell : &quot;-&quot;
+}
+
+else if Customer Elegibility= &quot;Not Eligible&quot; and Car Approval List[1].Applied Indicator = true
+then
+{
+  Approval : &quot;Decline&quot;,
+  Applied Indicator : true,
+  Car Price : Car Approval List[1].Car Price,
+  Car ID : Car Approval List[1].Car ID,
+  Upsell Downsell : &quot;-&quot;
+}
+
+else if  Approval Type = &quot;Upsell&quot; and  Customer Elegibility = &quot;Eligible&quot; and Car Approval List[1].Upsell Downsell = &quot;Upsell&quot;
+then
+{
+  Approval : &quot;Approve&quot;,
+  Applied Indicator : false,
+  Car Price : min(Car Approval List[Upsell Downsell = &quot;Upsell&quot;].Car Price),
+  Car ID :
+    Car Approval List[
+      Upsell Downsell= &quot;Upsell&quot; and
+      Car Price = min(Car Approval List[Upsell Downsell = &quot;Upsell&quot;].Car Price)
+    ][1].Car ID,
+  Upsell Downsell : &quot;Upsell&quot;
+}
+
+else if  Approval Type = &quot;Downsell&quot; and  Customer Elegibility = &quot;Eligible&quot; and Car Approval List[1].Upsell Downsell = &quot;Downsell&quot;
+then
+{
+  Approval : &quot;Approve&quot;,
+  Applied Indicator : false,
+  Car Price : max(Car Approval List[Upsell Downsell = &quot;Downsell&quot;].Car Price),
+  Car ID :
+    Car Approval List[
+      Upsell Downsell = &quot;Downsell&quot; and
+      Car Price = max(Car Approval List[Upsell Downsell = &quot;Downsell&quot;].Car Price)
+    ][1].Car ID,
+  Upsell Downsell : &quot;Downsell&quot;
+}
+
+else if Approval Type = &quot;Match&quot; and Customer Elegibility = &quot;Eligible&quot; and Downpayment Tier in [&quot;Match&quot;]
+then
+{
+  Approval : &quot;Approve&quot;,
+  Applied Indicator : false,
+  Car Price : max(Car Approval List[Upsell Downsell = &quot;Match&quot;].Car Price),
+  Car ID :
+  Car Approval List[
+    Upsell Downsell = &quot;Match&quot; and
+    Car Price = max(Car Approval List[Upsell Downsell = &quot;Match&quot;].Car Price)
+  ][1].Car ID,
+
+Upsell Downsell :
+  Car Approval List[
+    Upsell Downsell = &quot;Match&quot; and
+    Car Price = max(Car Approval List[Upsell Downsell = &quot;Match&quot;].Car Price)
+  ][1].Upsell Downsell
+}
+
+else if Approval Type = &quot;Match&quot; and Downpayment Tier = &quot;Upsell&quot;
+then
+{
+  Approval : &quot;Approve&quot;,
+  Applied Indicator : false,
+  Car Price : min(Car Approval List[Upsell Downsell = &quot;Upsell&quot;].Car Price),
+  Car ID :
+    Car Approval List[
+      Upsell Downsell= &quot;Upsell&quot; and
+      Car Price = min(Car Approval List[Upsell Downsell = &quot;Upsell&quot;].Car Price)
+    ][1].Car ID,
+  Upsell Downsell :
+  Car Approval List[
+    Upsell Downsell = &quot;Match&quot; and
+    Car Price = min(Car Approval List[Upsell Downsell = &quot;Match&quot;].Car Price)
+  ][1].Upsell Downsell
+}
+
+else if Approval Type in [&quot;Downsell&quot;, &quot;Match&quot;, &quot;Upsell&quot;] and Customer Elegibility = &quot;Eligible&quot; and Car Approval List[1].Applied Indicator = true
+then
+{
+  Approval : &quot;Approve&quot;,
+  Applied Indicator : false,
+  Car Price : Car Approval List[1].Car Price,
+  Car ID : Car Approval List[1].Car ID,
+  Upsell Downsell : Car Approval List[1].Upsell Downsell
+}
+
+else {
+  Approval : &quot;Decline&quot;,
+  Applied Indicator : false,
+  Car Price : 0,
+  Car ID : &quot;Unknown&quot;,
+  Upsell Downsell : &quot;Reject&quot;
+}</text>
+    </literalExpression>
   </decision>
   <decision name="Agent Next Best Question" id="_12A0F13B-DE6D-4F9A-939B-54063EB1BDC8">
     <variable name="Agent Next Best Question" id="_5E852E42-D361-4E3C-92B4-6BD3AD654F49" typeRef="Any" />
@@ -858,6 +982,8 @@ CustomrEligibilityDT(
             <kie:width>169</kie:width>
             <kie:width>158</kie:width>
             <kie:width>106</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
             <kie:width>381</kie:width>
           </kie:ComponentWidths>
           <kie:ComponentWidths dmnElementRef="_CA250138-61FF-493B-8CC1-2265EA186497">
@@ -890,6 +1016,9 @@ CustomrEligibilityDT(
           </kie:ComponentWidths>
           <kie:ComponentWidths dmnElementRef="_9BE2954A-70DF-461D-B943-DA9BF96CCD5B">
             <kie:width>1365</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_D981AFA8-246A-454E-8CA8-6101BA4513CF">
+            <kie:width>1022</kie:width>
           </kie:ComponentWidths>
         </kie:ComponentsWidthsExtension>
       </di:extension>
