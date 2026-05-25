@@ -354,7 +354,7 @@ else
           <formalParameter id="_1C099EE0-384D-42BA-9706-82A506E9CF1F" name="VehicleAppliedIndicator" typeRef="boolean" />
           <formalParameter id="_215C1F04-6F88-426B-9284-2F9075765DAF" name="DownPaymentAcceptability" typeRef="string" />
           <formalParameter id="_6A4E5C80-C7EA-4AB1-B271-FDC0D5A58772" name="DownPaymentCarID" typeRef="string" />
-          <decisionTable id="_3BEA9E22-BBF2-4356-BCDC-053006A79F23" hitPolicy="UNIQUE" label="Applied Indicator" typeRef="boolean">
+          <decisionTable id="_3BEA9E22-BBF2-4356-BCDC-053006A79F23" hitPolicy="COLLECT" label="Applied Indicator" typeRef="boolean">
             <input id="_E8FDF3DB-6D67-47CC-96B6-7EC7BF995480">
               <inputExpression id="_6DAD1099-E9E3-4583-AF2B-29840E8900B8" typeRef="string">
                 <text>QuestionID</text>
@@ -471,14 +471,16 @@ then
   for vehicle in Vehicle List
   return CarApprovalListDT(
     &quot;Q5 - Car Price&quot;,
-    number(
-      Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
-    ),
+    number(Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer),
     vehicle.Car Price,
     vehicle.Car ID,
-    vehicle.Applied Indicator,
-    Down Payment Acceptability[1].Down Payment Acceptability,
-    Down Payment Acceptability[1].Car ID
+
+    if number(Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer) = vehicle.Car Price
+    then true
+    else false,
+
+    &quot;Acceptable&quot;,
+    vehicle.Car ID
   )
 else
   []</text>
@@ -670,7 +672,7 @@ Down Payment Acceptability[element].Down Payment Acceptability)
     <informationRequirement id="_64433524-F91C-4450-9F44-3ED960A48F3D">
       <requiredDecision href="#_8DF1ABD2-64A6-465B-A931-AB4CA12FFF34" />
     </informationRequirement>
-    <decisionTable id="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C" typeRef="Any" hitPolicy="UNIQUE" label="Application Action">
+    <decisionTable id="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C" typeRef="Any" hitPolicy="FIRST" label="Application Action">
       <input id="_1A748D9A-C812-4383-8FC9-8FDF959B1E6E">
         <inputExpression id="_86C0E35B-CDA6-4D12-B82A-5781CEDB21E0" typeRef="string">
           <text>Approval Type</text>
