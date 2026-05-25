@@ -1,0 +1,922 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" namespace="https://kie.org/dmn/_AFFC82B1-C792-4A30-8082-82257934CCAE" id="_ABAA4E76-2EC1-4311-A6CB-F45A55A86739" name="DMN_93DB68D5-5D1D-4318-8160-F270FA3DEA76">
+  <itemDefinition id="_4CB6D159-9AB8-4F8E-A131-6C64BB464625" name="Question Response" isCollection="true" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <itemComponent id="_E21D6EA2-C802-42F1-BF02-706B2E43CBC1" name="Answer Type" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+      <typeConstraint id="_CC5907FD-926C-4E73-94B8-2C90CF725B95" kie:constraintType="enumeration">
+        <text>&quot;date&quot;, &quot;number&quot;, &quot;text&quot;, &quot;text{Unemployed Student Employed}&quot;</text>
+      </typeConstraint>
+    </itemComponent>
+    <itemComponent id="_374121B4-4113-4F49-B0B6-2E2BEA8BDF98" name="Answer" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>Any</typeRef>
+    </itemComponent>
+    <itemComponent id="_8E01C5D2-C0C6-4FDD-A1A2-138F52B988BE" name="Question Rank" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_B3634066-54FB-4A00-9335-7CB5BBA0AD17" name="Question ID" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+      <typeConstraint id="_BD0CB22F-8221-4DEB-923F-98E6DA54811A" kie:constraintType="enumeration">
+        <text>&quot;FQ1 - Country&quot;, &quot;Q1 - Age&quot;, &quot;Q2 - Employment or Income Source&quot;, &quot;Q3 - Gross Monthly Income&quot;, &quot;Q4 - Expenses&quot;, &quot;Q5 - Car Price&quot;, &quot;Q6 - Down Payment&quot;</text>
+      </typeConstraint>
+    </itemComponent>
+  </itemDefinition>
+  <decision name="Agent Abandonment Ranking" id="_55E4DB1F-A0EC-4B7B-942F-3D925C328AAF">
+    <variable name="Agent Abandonment Ranking" id="_73755DA3-C3B2-4A30-A9E8-8E88F44E8961" typeRef="Any" />
+    <informationRequirement id="_811255EC-025A-4DB4-85A4-98D32D6D094E">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <context id="_955B2F20-783C-4F0A-990E-BCBE19A4F400" typeRef="Any" label="Agent Abandonment Ranking">
+      <contextEntry id="_661796F0-5F0A-4C43-8B44-E6C67FFBBC0A">
+        <variable id="_0495588C-6749-41C8-8B7B-83BB7FE33BE2" name="AgentAbandonmentRankingDT" typeRef="Any">
+          <description></description>
+        </variable>
+        <functionDefinition id="_29B39838-573B-4770-9E32-0225CB98A56A" typeRef="Any" kind="FEEL" label="AgentAbandonmentRankingDT">
+          <formalParameter id="_4D65CF43-BE60-4F31-9CEA-535F3FB0F594" name="QuestionID" typeRef="string" />
+          <decisionTable id="_EF2C3DDE-63D4-446C-B3DE-952F551E471F" hitPolicy="COLLECT" label="Return">
+            <input id="_7F17A452-B395-4880-A2A9-946EEAE04A62">
+              <inputExpression id="_2185E7AA-0207-4399-93E8-989B2E18395D" typeRef="string">
+                <text>QuestionID</text>
+              </inputExpression>
+            </input>
+            <output id="_846A1866-2D8B-4E4E-9894-93FD81D07A98" name="Factored Rank" typeRef="number" />
+            <output id="_4B78BA98-2177-4B3D-B009-9A1B381AC636" name="Question ID" typeRef="string" />
+            <output id="_D30314C2-2A62-487A-BB5D-3DEA30941105" name="Rank" typeRef="number" />
+            <annotation name="Annotations" />
+            <rule id="_7FE7D2AB-0C66-4B1B-B8F9-8C3D23549951">
+              <inputEntry id="_92D9AA38-3F78-4714-91F6-A4E1A932809A">
+                <text>not(&quot;Q1 - Age&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_53F57D6B-3ADD-4196-BCEB-9EDE9E6858C0">
+                <text>6</text>
+              </outputEntry>
+              <outputEntry id="_971F8D61-F196-4157-966B-8EA945A766B4">
+                <text>&quot;Q1 - Age&quot;</text>
+              </outputEntry>
+              <outputEntry id="_E61AB205-8C5B-495F-A4A5-74A3C1489FCF">
+                <text>6</text>
+              </outputEntry>
+              <annotationEntry>
+                <text>// Your annotations here</text>
+              </annotationEntry>
+            </rule>
+            <rule id="_DA8C0D41-02E4-4F63-AB76-8C91FE18B470">
+              <inputEntry id="_1742A19A-69D5-40C0-BD26-84D2CDF405E6">
+                <text>not(&quot;Q2 - Employment or Income Source&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_B42168A9-3A14-4E8C-8AAE-3475460B0702">
+                <text>1</text>
+              </outputEntry>
+              <outputEntry id="_A5079450-1248-461D-8FBD-CBF1ACBECCBD">
+                <text>&quot;Q2 - Employment or Income Source&quot;</text>
+              </outputEntry>
+              <outputEntry id="_F2E33B22-EBF6-4EAC-A912-395057FA7F97">
+                <text>1</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_B2521F6D-0958-457C-B043-6F31348173C1">
+              <inputEntry id="_804B6E54-4458-4307-8873-6B42E3950090">
+                <text>not(&quot;Q3 - Gross Monthly Income&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_97F96DBE-48F7-451D-AD86-4DEF6B564428">
+                <text>2</text>
+              </outputEntry>
+              <outputEntry id="_DDBB44BE-509C-400D-A251-7CDB2C44BA13">
+                <text>&quot;Q3 - Gross Monthly Income&quot;</text>
+              </outputEntry>
+              <outputEntry id="_2AF6590A-ADA0-4F31-BF28-1BA89A529928">
+                <text>2</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_8E65B36C-3544-4D3A-8F02-C03CC5229D67">
+              <inputEntry id="_5724BD79-00CB-4327-8157-AF7F0E28C1E4">
+                <text>not(&quot;Q4 - Expenses&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_AE2CBCF3-D4BF-42A7-BD26-2889A9223713">
+                <text>4</text>
+              </outputEntry>
+              <outputEntry id="_EF1B9030-3F0F-4482-ABB2-53C2E27F512F">
+                <text>&quot;Q4 - Expenses&quot;</text>
+              </outputEntry>
+              <outputEntry id="_EDDB5245-4058-44B9-A4AF-303A380D319D">
+                <text>4</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_9876B90A-C994-46EE-A75A-2CCE81B05B58">
+              <inputEntry id="_124BDAAD-CE6D-4171-9206-B4137B4A46DD">
+                <text>not(&quot;Q5 - Car Price&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_20FE4705-A4DD-43EA-92E1-5547530D926C">
+                <text>3</text>
+              </outputEntry>
+              <outputEntry id="_24D3DEEE-D2E0-4E5E-AE9E-0BFFE2E6F534">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </outputEntry>
+              <outputEntry id="_F318AD58-0105-471F-A69D-861D841C49D3">
+                <text>3</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_9E2EF456-5EF6-49AC-8C56-4B95A573428A">
+              <inputEntry id="_711826EF-66C7-4758-AE04-52C749CE1EE4">
+                <text>not(&quot;Q6 - Down Payment&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_AEDF43A6-AFCD-46D4-B8B1-99C73734E771">
+                <text>5</text>
+              </outputEntry>
+              <outputEntry id="_DDD5D25A-B30F-4A2F-90EC-A3062C2932D9">
+                <text>&quot;Q6 - Down Payment&quot;</text>
+              </outputEntry>
+              <outputEntry id="_ECA01AA8-98AF-4DBC-A5D2-428132163FD4">
+                <text>5</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+          </decisionTable>
+        </functionDefinition>
+      </contextEntry>
+      <contextEntry id="_9DFF3FE5-3F1D-44DF-93C0-B7690EC9EB82">
+        <literalExpression id="_48579637-FD3F-4649-AA7F-0DBE8B74FA6D" typeRef="Any" label="Agent Abandonment Ranking">
+          <text>if some element in Question Response satisfies
+    element.Question ID = &quot;Q1 - Age&quot; and
+    number(element.Answer) &gt;= 18 and
+    number(element.Answer) &lt; 21
+and not(
+    some q in Question Response satisfies
+        q.Question ID = &quot;FQ1 - Country&quot;
+)
+then
+    append(
+        (for element in Question Response
+         return AgentAbandonmentRankingDT(element.Question ID)),
+        {
+            &quot;Question ID&quot;: &quot;FQ1 - Country&quot;,
+            &quot;Factored Rank&quot;: -1,
+            &quot;Rank&quot;: -1
+        }
+    )
+else
+    (for element in Question Response
+     return AgentAbandonmentRankingDT(element.Question ID))</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="Agent Decline Ranking" id="_3E5FAE71-31AC-45BD-8639-3446DCDFA3BC">
+    <variable name="Agent Decline Ranking" id="_D624D0C5-5044-4581-AB45-74062B89C387" typeRef="Any" />
+    <informationRequirement id="_5C442AD4-6745-426B-9E1D-81E0A3A1BD86">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <context id="_2A539CFD-58DA-427E-AA42-D8DD13CE282E" typeRef="Any" label="Agent Decline Ranking">
+      <contextEntry id="_A1B1FB6B-A13C-4FFE-89E9-85EEE79FE6B8">
+        <variable id="_9F1C19A8-0EF0-4395-A889-0C1AA2554B85" name="AgentDeclineRankingDT" typeRef="Any" />
+        <functionDefinition id="_8E71AF92-3570-405B-9548-BA1149E1AA48" typeRef="Any" kind="FEEL" label="AgentDeclineRankingDT">
+          <formalParameter id="_BA182112-0C24-40E1-9BDB-7F55D05EC621" name="QuestionID" typeRef="string" />
+          <decisionTable id="_E1C5C5E3-92D4-4B54-94FB-46099975AE23" hitPolicy="COLLECT" label="Return">
+            <input id="_59051AF7-DBBC-4FA9-B40E-532AC51344E8">
+              <inputExpression id="_C287AD52-F9D1-44F5-8C73-8CA21E7A0912" typeRef="string">
+                <text>QuestionID</text>
+              </inputExpression>
+            </input>
+            <output id="_554F68EB-7A6F-4CEA-8C93-5ADE3EA86687" name="Factored Rank" typeRef="number" />
+            <output id="_BC7BBA12-955B-4AB1-AA29-6A7A0D347CA6" name="Question ID" typeRef="string" />
+            <output id="_1F928352-6EA2-495A-8F11-B941D34E0239" name="Rank" typeRef="number" />
+            <annotation name="Annotations" />
+            <rule id="_9D5C4359-4F43-476A-92AB-54506DEE55AE">
+              <inputEntry id="_852BEBB3-B484-40FC-B0CE-5C6F647269BE">
+                <text>not(&quot;Q1 - Age&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_96D6F406-1E18-4E4B-AC0C-4747699A151C">
+                <text>6</text>
+              </outputEntry>
+              <outputEntry id="_B308FC64-D328-406C-9C16-FB06FC25217D">
+                <text>&quot;Q1 - Age&quot;</text>
+              </outputEntry>
+              <outputEntry id="_BEC2446C-A4A1-497C-BF46-ECFEB8060CA7">
+                <text>6</text>
+              </outputEntry>
+              <annotationEntry>
+                <text>// Your annotations here</text>
+              </annotationEntry>
+            </rule>
+            <rule id="_322D51D8-F8FB-4C74-B9F4-9FB4D865DED3">
+              <inputEntry id="_39ED4DFD-3552-465E-97DE-BE281E6E3324">
+                <text>not(&quot;Q2 - Employment or Income Source&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_52CB11D6-2AF4-4CD5-AB6E-E938177E2673">
+                <text>1</text>
+              </outputEntry>
+              <outputEntry id="_6B8A0BD6-0115-44E2-A042-93448E8A5733">
+                <text>&quot;Q2 - Employment or Income Source&quot;</text>
+              </outputEntry>
+              <outputEntry id="_C9FD2EC4-FE22-42FD-97F1-4B3670B98B18">
+                <text>1</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_116B2542-D32A-4FBE-ADB4-51F034DA10B4">
+              <inputEntry id="_2CCBA905-01BA-4DE4-847D-8188341505AF">
+                <text>not(&quot;Q3 - Gross Monthly Income&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_54EEB3B1-62A7-4C50-ACCC-B5A367F64A45">
+                <text>2</text>
+              </outputEntry>
+              <outputEntry id="_5DA6E85A-2062-4FF3-BB73-9537708393F6">
+                <text>&quot;Q3 - Gross Monthly Income&quot;</text>
+              </outputEntry>
+              <outputEntry id="_4B4FCB32-1427-4B47-AC6D-35984CC3E14B">
+                <text>2</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_E551D144-8757-4E86-AA61-5E97F27BCA10">
+              <inputEntry id="_8908DEA4-6684-4F46-8E07-443BF2429186">
+                <text>not(&quot;Q4 - Expenses&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_6E6CADBC-28FD-40DF-86BE-B57B86483B46">
+                <text>4</text>
+              </outputEntry>
+              <outputEntry id="_E6FD816F-3DED-476F-974F-0FB26067B354">
+                <text>&quot;Q4 - Expenses&quot;</text>
+              </outputEntry>
+              <outputEntry id="_7FC6B47A-88DB-41FB-A89F-E91EB535A483">
+                <text>4</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_25D20D38-01E4-455F-9295-F8FB6BA09854">
+              <inputEntry id="_751D12E4-A78B-4512-B1E9-709BF8D696C4">
+                <text>not(&quot;Q5 - Car Price&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_83917D80-C7CC-4795-8DAF-B1888DD438A1">
+                <text>3</text>
+              </outputEntry>
+              <outputEntry id="_1770B12E-2BA9-495B-8778-CA290C14105F">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </outputEntry>
+              <outputEntry id="_48D59882-D32B-4B27-B59A-5C1FD9921555">
+                <text>3</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_A3F607F6-9094-4A70-B1F6-80DE4F7B9B4A">
+              <inputEntry id="_2642A036-FE46-4A07-97F8-E60B9D0E65D8">
+                <text>not(&quot;Q6 - Down Payment&quot;)</text>
+              </inputEntry>
+              <outputEntry id="_8AF1AC09-090E-4899-86EA-DD29CD309879">
+                <text>5</text>
+              </outputEntry>
+              <outputEntry id="_8A9D96B6-2C9A-4DDC-A212-818F58E40139">
+                <text>&quot;Q6 - Down Payment&quot;</text>
+              </outputEntry>
+              <outputEntry id="_85116B44-3E38-4686-88A0-4AB796461C6C">
+                <text>5</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+          </decisionTable>
+        </functionDefinition>
+      </contextEntry>
+      <contextEntry id="_FE3179F9-2683-4996-9A91-F0A61DC1C459">
+        <literalExpression id="_7CA1F548-DC57-4E26-ADE7-B47AC9C49FC8" typeRef="Any" label="Agent Decline Ranking">
+          <text>if some element in Question Response satisfies
+    element.Question ID = &quot;Q1 - Age&quot; and
+    number(element.Answer) &gt;= 18 and
+    number(element.Answer) &lt; 21
+and not(
+    some q in Question Response satisfies
+        q.Question ID = &quot;FQ1 - Country&quot;
+)
+then
+    append(
+        (for element in Question Response
+         return AgentDeclineRankingDT(element.Question ID)),
+        {
+            &quot;Question ID&quot;: &quot;FQ1 - Country&quot;,
+            &quot;Factored Rank&quot;: -1.2,
+            &quot;Rank&quot;: -1
+        }
+    )
+else
+    (for element in Question Response
+     return AgentDeclineRankingDT(element.Question ID))</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="Question Ranking List" id="_249FBF86-0BFC-4F92-9825-9DB6C6479D2E">
+    <variable name="Question Ranking List" id="_11225411-2D39-4EB2-8AAD-E249739E037E" typeRef="Any" />
+    <informationRequirement id="_77AC529A-0893-4959-8F55-C47574881810">
+      <requiredDecision href="#_55E4DB1F-A0EC-4B7B-942F-3D925C328AAF" />
+    </informationRequirement>
+    <informationRequirement id="_5F459E3B-D987-4EB8-8176-2724BD904982">
+      <requiredDecision href="#_3E5FAE71-31AC-45BD-8639-3446DCDFA3BC" />
+    </informationRequirement>
+    <context id="_84DD3B06-BF9E-4D8B-AE85-4B93E1A72BA1" label="Question Ranking List" typeRef="Any">
+      <contextEntry id="_940487C4-093C-4F53-94CD-847A3A31AC6B">
+        <variable id="_65E709B4-0C78-4A40-806A-B5DEAA7F3829" name="QuestionRankingListDT" typeRef="Any" />
+        <functionDefinition id="_FF543311-DF6E-41BA-AAF6-7768AA55C837" typeRef="Any" kind="FEEL" label="QuestionRankingListDT">
+          <formalParameter id="_0FB27BF1-3E27-412E-9DF5-9233EEFFDBFD" name="DeclineQuestionID" typeRef="string" />
+          <formalParameter id="_B858F399-E64A-4610-A230-0931F25805A3" name="AbandonmentQuestionID" typeRef="string" />
+          <formalParameter id="_0CEB930D-0516-4923-AD86-2682D9F255BF" name="DeclineFactoredRank" typeRef="number" />
+          <formalParameter id="_690476EA-D1BB-48CB-90D1-FAE7529D3670" name="AbandonmentFactoredRank" typeRef="number" />
+          <decisionTable id="_56CFA280-0B27-4979-878A-DB04E322E6B7" hitPolicy="COLLECT" label="Return">
+            <input id="_D5FF2C51-5382-41EE-8135-8AB1436F38B6">
+              <inputExpression id="_FB239F95-3EFB-4556-92C3-56DFA8CF83E5" typeRef="string">
+                <text>DeclineQuestionID</text>
+              </inputExpression>
+            </input>
+            <input id="_35A1A0A7-FE42-4EA0-89B6-9FE5F3469FB8">
+              <inputExpression id="_3B4B95C5-0BDF-4EC5-8797-BD86E3421705" typeRef="number">
+                <text>DeclineFactoredRank</text>
+              </inputExpression>
+            </input>
+            <output id="_ADDA9427-EE0C-4B80-8432-1C5E8FB5AD64" name="Question ID" typeRef="string" />
+            <output id="_8A3CFD2C-558D-4CB1-9478-44ECD14B04FB" name="Rank" typeRef="number" />
+            <annotation name="Annotations" />
+            <rule id="_321FB3E2-6C31-4E21-B113-C52DD726195B">
+              <inputEntry id="_7717644E-4C37-401E-9ED1-601847C72F4E">
+                <text>AbandonmentQuestionID</text>
+              </inputEntry>
+              <inputEntry id="_22A01AF8-DB3D-4455-A535-D17D02FEF6C7">
+                <text>&gt;= AbandonmentFactoredRank</text>
+              </inputEntry>
+              <outputEntry id="_62279226-70BB-4C8E-9B4A-3D6FC3587155">
+                <text>DeclineQuestionID</text>
+              </outputEntry>
+              <outputEntry id="_A9FEE1C5-84F9-461C-92D6-4812FA8AF3DA">
+                <text>DeclineFactoredRank</text>
+              </outputEntry>
+              <annotationEntry>
+                <text>// Your annotations here</text>
+              </annotationEntry>
+            </rule>
+            <rule id="_4ED0D5FC-8771-4A33-9EAD-41B3573B87DF">
+              <inputEntry id="_6D604927-BF58-42E0-8870-F165162990C7">
+                <text>AbandonmentQuestionID</text>
+              </inputEntry>
+              <inputEntry id="_65EA3AD7-BCAF-425D-892F-C8937FAEB567">
+                <text>&lt; AbandonmentFactoredRank</text>
+              </inputEntry>
+              <outputEntry id="_1263393C-784B-4354-8E87-EF70B2CFC6E8">
+                <text>DeclineQuestionID</text>
+              </outputEntry>
+              <outputEntry id="_160D547C-F69D-4414-AC63-AA6F13D1EC37">
+                <text>AbandonmentFactoredRank</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+          </decisionTable>
+        </functionDefinition>
+      </contextEntry>
+      <contextEntry id="_34FD7650-6BA3-4080-B8CE-0BD89EF379CC">
+        <literalExpression id="_6D9FCFD9-8B17-4085-865F-797019844BB4" label="Question Ranking List">
+          <text>flatten(
+  for element in 1..min([
+    count(Agent Decline Ranking[1]),
+    count(Agent Abandonment Ranking[1])
+  ])
+  return
+    QuestionRankingListDT(
+      Agent Decline Ranking[1][element].Question ID,
+      Agent Abandonment Ranking[1][element].Question ID,
+      Agent Decline Ranking[1][element].Factored Rank,
+      Agent Abandonment Ranking[1][element].Factored Rank
+    )
+)</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="All Answered Rule" id="_C7A5B4DD-3E6A-40B7-BB25-E5F9654B432F">
+    <variable name="All Answered Rule" id="_1ED4F3FB-8442-49A3-92B6-858E74D35CF2" typeRef="boolean" />
+    <informationRequirement id="_BAF80FA6-77D1-4113-8F0A-9CA9D4898A9A">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <informationRequirement id="_A163D614-B027-4E6C-A0C9-5E750F2E0E16">
+      <requiredDecision href="#_249FBF86-0BFC-4F92-9825-9DB6C6479D2E" />
+    </informationRequirement>
+    <literalExpression id="_B6AED52E-B6A3-45AB-AEBF-0F2DD9C4C4A2" typeRef="boolean" label="All Answered Rule">
+      <text>if count(Question Response) &gt;= 6 and
+   count(Question Response) &lt;= 7 and
+   every q in Question Response satisfies q.Answer != null and q.Answer != &quot;&quot; and
+   Question Ranking List = null
+then true
+else false</text>
+    </literalExpression>
+  </decision>
+  <decision name="Age Acceptability" id="_7F88094D-CA66-4C41-B720-621796A6129E">
+    <variable name="Age Acceptability" id="_2A2ACD86-0546-4D1B-9C58-6EC8F79CF429" typeRef="Any" />
+    <informationRequirement id="_48D9B99F-C67B-4640-B9ED-808A31928C76">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <literalExpression id="_AE9F93A2-46B4-444D-9297-0F0F4A00B7CA" typeRef="Any" label="Age Acceptability">
+      <text>if count(Question Response[ Question ID = &quot;Q1 - Age&quot; ]) = 0
+then &quot;Not Acceptable&quot;
+
+else if number(Question Response[ Question ID = &quot;Q1 - Age&quot; ][1].Answer) &lt; 18
+then &quot;Not Acceptable&quot;
+
+else if number(Question Response[ Question ID = &quot;Q1 - Age&quot; ][1].Answer) &gt;= 21
+then &quot;Acceptable&quot;
+
+else if count(Question Response[ Question ID = &quot;FQ1 - Country&quot; ]) = 0
+then &quot;Acceptable&quot;
+
+else if Question Response[ Question ID = &quot;FQ1 - Country&quot; ][1].Answer = &quot;Canada&quot;
+then &quot;Not Acceptable&quot;
+
+else &quot;Acceptable&quot;</text>
+    </literalExpression>
+  </decision>
+  <decision name="Expense Threshold" id="_BAD58903-8A3F-4E59-97A6-5EF9EE556C47">
+    <variable name="Expense Threshold" id="_2A85C342-4F40-41AE-AA2F-6BA7FBC8CF87" typeRef="number" />
+    <informationRequirement id="_8EDB27F2-226E-4915-94A5-E9F320CA68A2">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <literalExpression id="_CBD30CEB-B119-4631-BDAE-1B5009E2A636" typeRef="number" label="Expense Threshold">
+      <text>if count(Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ]) &gt; 0
+then
+  number(Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ][1].Answer) * 0.45
+else
+  0</text>
+    </literalExpression>
+  </decision>
+  <decision name="Expense Acceptability" id="_9BFD036C-AA92-42D8-81E2-F5388762CB9D">
+    <variable name="Expense Acceptability" id="_2C70B459-2640-4FE4-9ACE-4C64E8520C53" typeRef="string" />
+    <informationRequirement id="_80D8FDDF-9626-4D5E-8436-B99CE4D92AD8">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <informationRequirement id="_68960AC3-5895-4AEE-B333-54CC6D0E0CC5">
+      <requiredDecision href="#_BAD58903-8A3F-4E59-97A6-5EF9EE556C47" />
+    </informationRequirement>
+    <literalExpression id="_BAE35E3F-E556-4A59-91F1-D2614FABA68B" typeRef="string" label="Expense Acceptability">
+      <text>if count(Question Response[ Question ID = &quot;Q4 - Expenses&quot; ]) = 0
+then &quot;Not Acceptable&quot;
+
+else if number(Question Response[ Question ID = &quot;Q4 - Expenses&quot; ][1].Answer) &gt;= Expense Threshold
+then &quot;Acceptable&quot;
+
+else &quot;Not Acceptable&quot;</text>
+    </literalExpression>
+  </decision>
+  <decision name="Employment Acceptability" id="_5217ADD1-7850-424A-B136-1F8EC53E3517">
+    <variable name="Employment Acceptability" id="_0E484735-4BB3-4BE4-9E09-FDBF15A41CAB" typeRef="string" />
+    <informationRequirement id="_536D2472-91EA-420B-80F8-1CFA26BBE37F">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <literalExpression id="_8A2AE6CD-DA35-474C-A813-447544E29B5D" typeRef="string" label="Employment Acceptability">
+      <text>if count(Question Response[ Question ID = &quot;Q2 - Employment or Income Source&quot; ]) = 0
+then &quot;Not Acceptable&quot;
+
+else if Question Response[ Question ID = &quot;Q2 - Employment or Income Source&quot; ][1].Answer in (&quot;Unemployed&quot;, &quot;Student&quot;)
+then &quot;Not Acceptable&quot;
+
+else &quot;Acceptable&quot;</text>
+    </literalExpression>
+  </decision>
+  <decision name="Gross Monthly Income Acceptability" id="_9A168B43-243B-4CF4-B91A-006622ADA016">
+    <variable name="Gross Monthly Income Acceptability" id="_7EC32EF6-A62E-467A-8509-E8A106ED71AB" typeRef="string" />
+    <informationRequirement id="_D0DF4000-89B1-49DC-9EE4-0F5539BE559A">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <literalExpression id="_CF10E53E-F6BC-4670-B681-37EC676DC990" typeRef="string" label="Gross Monthly Income Acceptability">
+      <text>if count(Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ]) = 0
+then &quot;Acceptable&quot;
+
+else if number(Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ][1].Answer) &gt;= 2500
+then &quot;Acceptable&quot;
+
+else &quot;Not Acceptable&quot;</text>
+    </literalExpression>
+  </decision>
+  <decision name="Application Action" id="_E1FAB2DC-A12B-4D65-BC1C-E4CB22765C73">
+    <variable name="Application Action" id="_C57AF2E1-2D63-4CCC-87F6-B07AFAC89261" typeRef="Any" />
+    <informationRequirement id="_FFB03E7D-F5D8-43A9-A2E7-B84C7CE7C0CA">
+      <requiredDecision href="#_7F88094D-CA66-4C41-B720-621796A6129E" />
+    </informationRequirement>
+    <informationRequirement id="_62ED839E-1052-466A-A79B-9685115F270F">
+      <requiredDecision href="#_9BFD036C-AA92-42D8-81E2-F5388762CB9D" />
+    </informationRequirement>
+    <informationRequirement id="_57A9C32D-226B-4B69-AAF8-CE8E99FDEE5C">
+      <requiredDecision href="#_5217ADD1-7850-424A-B136-1F8EC53E3517" />
+    </informationRequirement>
+    <informationRequirement id="_1A4F55C7-5148-4544-835A-4BD195EA982B">
+      <requiredDecision href="#_9A168B43-243B-4CF4-B91A-006622ADA016" />
+    </informationRequirement>
+    <decisionTable id="_138F253F-B898-4EFE-A12F-442B53DC1D63" typeRef="Any" hitPolicy="COLLECT" label="Application Action">
+      <input id="_F1A0D529-2CCD-42A1-A2D8-FB8C04D291C4">
+        <inputExpression id="_59FD590A-5780-4E97-A194-FE94C76428C2" typeRef="Any">
+          <text>Age Acceptability</text>
+        </inputExpression>
+      </input>
+      <input id="_AA14222B-BA1E-4595-AE8C-504D1EDFA236">
+        <inputExpression id="_EDEC7919-FC8E-4B62-A878-48F5D90E2201" typeRef="string">
+          <text>Expense Acceptability</text>
+        </inputExpression>
+      </input>
+      <input id="_FE97003A-2719-444F-BF44-26A62B26F2FC">
+        <inputExpression id="_125E6D8D-635C-4FDD-9FFC-3AAEE29D3572" typeRef="string">
+          <text>Employment Acceptability</text>
+        </inputExpression>
+      </input>
+      <input id="_924DBF04-7FFB-4E61-8449-77243813E2C3">
+        <inputExpression id="_BCEF303C-9BB9-426F-BCEB-0FD4C01B59F0" typeRef="string">
+          <text>Gross Monthly Income Acceptability</text>
+        </inputExpression>
+      </input>
+      <output id="_FC89E600-36D2-4FD1-85D4-3418377A7A6E" name="Application Action" typeRef="Any" />
+      <output id="_27D36803-2FFC-47E4-9661-4F2CF4839A1B" name="Reason" typeRef="Any" />
+      <annotation name="Annotations" />
+      <rule id="_A10A0C85-DD3F-4E5E-A911-536E6CBCF2F6">
+        <inputEntry id="_2A8ED27E-F03B-4E06-BCFC-E590710AFB71">
+          <text>&quot;Not Acceptable&quot;</text>
+        </inputEntry>
+        <inputEntry id="_773FA6B1-A20C-41D3-B010-7D6F18AE1332">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_442B86C7-96EB-43C6-987D-B7AA0A2B8BD2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_04C91DF7-E4B4-4A64-BABA-4FA54B9892DF">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_D9C8A97B-E3B5-4BB0-BAB0-32C42747CC11">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_C872962A-FC75-4969-8F3C-1721A3ECD42C">
+          <text>&quot;Unfortunately you don’t meet the minimum age requirements to continue with this application.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_E2F6DD09-A5A5-455F-A0D7-153687308A14">
+        <inputEntry id="_222BAC84-A31D-4024-A6BC-0E51147B3E75">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_CDA5851E-DD6A-4D22-AC5E-35DE2844163E">
+          <text>&quot;Not Acceptable&quot;</text>
+        </inputEntry>
+        <inputEntry id="_12DFF062-8BB7-4283-B048-3C2F6AF8ECEB">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_A76FFDEC-8256-430A-AB70-BC7C1AF76F6E">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_26D5892A-5867-4B1E-9A14-D3E61B46360A">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_90BE926B-6C18-4E8F-B899-3BB7CC09E6FF">
+          <text>&quot;Unfortunately your expenses-to-income ratio is too high and we cannot continue with this application.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_BE93AC78-BC4B-45AD-B5F2-4BED2238DC74">
+        <inputEntry id="_2BAD45D9-1936-42FD-8696-1D02F5D6FBB7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_FCC14D46-AE5C-4EED-8C7A-74A2F9B984D8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_96F0AA44-591E-4228-A9A3-1C92AA401321">
+          <text>&quot;Not Acceptable&quot;</text>
+        </inputEntry>
+        <inputEntry id="_55716BF6-CC7E-4639-81E3-9042B7FB564F">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_3006AD86-8E6A-48E3-9400-65796FAE39CF">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_1DE5A520-B645-4FD0-9C47-585FEB23C51B">
+          <text>&quot;Unfortunately we cannot continue with this application due to your current employment status.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_DCD7A346-1227-4632-952A-459217F31EC2">
+        <inputEntry id="_E9CEED48-6F05-4E52-A5FA-EE5F54F861FD">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_C9C66407-4331-489F-B91C-539609B637AD">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_1A9A6433-ABEC-48B5-A825-D060DCD5DA2B">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_66FB9BCB-A056-4E4D-AD99-3B6A236A59C8">
+          <text>&quot;Not Acceptable&quot;</text>
+        </inputEntry>
+        <outputEntry id="_52093441-1B9B-46E0-B644-C5C105B4D4D1">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_016256ED-E2B6-435E-997C-9FDF25018B37">
+          <text>&quot;Unfortunately you don’t meet the minimum income requirements to continue with this application.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_94CBC42F-8BEF-48AF-AB76-D9BB144C809E">
+        <inputEntry id="_C4087031-F62C-483A-8117-C00EE204E4A1">
+          <text>&quot;Acceptable&quot;</text>
+        </inputEntry>
+        <inputEntry id="_08548956-AAEC-4E4A-ABF6-8AF6345E1AEB">
+          <text>&quot;Acceptable&quot;</text>
+        </inputEntry>
+        <inputEntry id="_B4F0314D-6E5E-4F84-B104-6EC78E441413">
+          <text>&quot;Acceptable&quot;</text>
+        </inputEntry>
+        <inputEntry id="_71672787-1052-41A8-9A49-AB3DA87E7249">
+          <text>&quot;Acceptable&quot;</text>
+        </inputEntry>
+        <outputEntry id="_E679C31E-7388-4BE2-8611-06B59B02FEA0">
+          <text>&quot;Continue&quot;</text>
+        </outputEntry>
+        <outputEntry id="_E1C21FEC-5F2B-4E98-B69D-81BB9076A210">
+          <text>&quot;-&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Agent Next Best Question" id="_1D9E1316-15F0-4BAF-B87A-608C2CB2BDEB">
+    <variable name="Agent Next Best Question" id="_869255ED-E8F6-4402-B58C-94C18AA2AE71" typeRef="Any" />
+    <informationRequirement id="_0108F9F8-0906-45CD-B683-4D7D0B835734">
+      <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+    </informationRequirement>
+    <informationRequirement id="_84C39C8F-C9E8-4291-A9F7-CA6B86D2DD9A">
+      <requiredDecision href="#_249FBF86-0BFC-4F92-9825-9DB6C6479D2E" />
+    </informationRequirement>
+    <literalExpression id="_541BAB9D-73E6-4C47-90C1-2ABD853DD841" typeRef="Any" label="Agent Next Best Question">
+      <text>if count(Question Response[Answer != null and Answer != &quot;&quot;]) &gt; 0
+then
+  {
+    &quot;Answer&quot;: Question Response[Answer != null and Answer != &quot;&quot;][1].Answer,
+    &quot;Answer Type&quot;: Question Response[Answer != null and Answer != &quot;&quot;][1].Answer Type,
+    &quot;Question ID&quot;: Question Response[Answer != null and Answer != &quot;&quot;][1].Question ID,
+    &quot;Question Rank&quot;: Question Response[Answer != null and Answer != &quot;&quot;][1].Question Rank
+  }
+
+else if count(Question Ranking List) &gt; 0
+then
+  {
+    &quot;Answer&quot;: null,
+    &quot;Answer Type&quot;: Question Response[ Question ID = Question Ranking List[1].Question ID ][1].Answer Type,
+    &quot;Question ID&quot;: Question Ranking List[1].Question ID,
+    &quot;Question Rank&quot;: Question Ranking List[1].Rank
+  }
+
+else
+  null</text>
+    </literalExpression>
+  </decision>
+  <inputData name="Question Response" id="_B550B013-96D3-462A-AA32-C224CAD3362A">
+    <variable name="Question Response" id="_30B8AF56-1BF0-4045-9C21-C0D3E483DC24" typeRef="Question Response" />
+  </inputData>
+  <decisionService name="Agent Next Best Question Service" id="_2ABFF163-081C-47E2-9BD8-A7FF8A647969">
+    <variable name="Agent Next Best Question Service" id="_BA60AC76-A9A4-449E-AD9E-E81DAFF4E0F2" typeRef="Any" />
+    <outputDecision href="#_1D9E1316-15F0-4BAF-B87A-608C2CB2BDEB" />
+    <outputDecision href="#_C7A5B4DD-3E6A-40B7-BB25-E5F9654B432F" />
+    <outputDecision href="#_E1FAB2DC-A12B-4D65-BC1C-E4CB22765C73" />
+    <encapsulatedDecision href="#_249FBF86-0BFC-4F92-9825-9DB6C6479D2E" />
+    <encapsulatedDecision href="#_55E4DB1F-A0EC-4B7B-942F-3D925C328AAF" />
+    <encapsulatedDecision href="#_3E5FAE71-31AC-45BD-8639-3446DCDFA3BC" />
+    <encapsulatedDecision href="#_7F88094D-CA66-4C41-B720-621796A6129E" />
+    <encapsulatedDecision href="#_9BFD036C-AA92-42D8-81E2-F5388762CB9D" />
+    <encapsulatedDecision href="#_5217ADD1-7850-424A-B136-1F8EC53E3517" />
+    <encapsulatedDecision href="#_9A168B43-243B-4CF4-B91A-006622ADA016" />
+    <encapsulatedDecision href="#_BAD58903-8A3F-4E59-97A6-5EF9EE556C47" />
+    <inputData href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
+  </decisionService>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_F6FDE764-88CF-447C-83BD-2D8B6B54732B" name="Default DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_955B2F20-783C-4F0A-990E-BCBE19A4F400">
+            <kie:width>120</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_EF2C3DDE-63D4-446C-B3DE-952F551E471F">
+            <kie:width>60</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_48579637-FD3F-4649-AA7F-0DBE8B74FA6D">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_2A539CFD-58DA-427E-AA42-D8DD13CE282E">
+            <kie:width>120</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_E1C5C5E3-92D4-4B54-94FB-46099975AE23">
+            <kie:width>60</kie:width>
+            <kie:width>191</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>276</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_7CA1F548-DC57-4E26-ADE7-B47AC9C49FC8">
+            <kie:width>1027</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_84DD3B06-BF9E-4D8B-AE85-4B93E1A72BA1">
+            <kie:width>120</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_56CFA280-0B27-4979-878A-DB04E322E6B7">
+            <kie:width>60</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_6D9FCFD9-8B17-4085-865F-797019844BB4">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_B6AED52E-B6A3-45AB-AEBF-0F2DD9C4C4A2">
+            <kie:width>746</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_AE9F93A2-46B4-444D-9297-0F0F4A00B7CA">
+            <kie:width>1223</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_CBD30CEB-B119-4631-BDAE-1B5009E2A636">
+            <kie:width>1106</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_BAE35E3F-E556-4A59-91F1-D2614FABA68B">
+            <kie:width>1124</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_8A2AE6CD-DA35-474C-A813-447544E29B5D">
+            <kie:width>925</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_CF10E53E-F6BC-4670-B681-37EC676DC990">
+            <kie:width>987</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_138F253F-B898-4EFE-A12F-442B53DC1D63">
+            <kie:width>60</kie:width>
+            <kie:width>121</kie:width>
+            <kie:width>148</kie:width>
+            <kie:width>166</kie:width>
+            <kie:width>228</kie:width>
+            <kie:width>337</kie:width>
+            <kie:width>286</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_541BAB9D-73E6-4C47-90C1-2ABD853DD841">
+            <kie:width>1248</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_6578D032-0114-4B9E-AE10-584AB0D1E4DE" dmnElementRef="_55E4DB1F-A0EC-4B7B-942F-3D925C328AAF" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="40" y="160" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_74C1F8E3-6087-43DB-9892-9943E04473F1" dmnElementRef="_3E5FAE71-31AC-45BD-8639-3446DCDFA3BC" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="360" y="160" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_3505418B-4D0A-43A3-B6FC-6EF516B6FB5B" dmnElementRef="_249FBF86-0BFC-4F92-9825-9DB6C6479D2E" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="200" y="0" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_40F99915-8D85-4FB3-B07F-4692896D8A4B" dmnElementRef="_B550B013-96D3-462A-AA32-C224CAD3362A" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="860" y="440" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_6E7A2CFD-EF09-44BC-B3C7-470AE218E2F8" dmnElementRef="_C7A5B4DD-3E6A-40B7-BB25-E5F9654B432F" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="420" y="-180" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A69A450E-D82D-4F24-991B-47162D6D6504" dmnElementRef="_7F88094D-CA66-4C41-B720-621796A6129E" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="860" y="-20" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_047CE0B1-80E1-499A-8B12-388FDF5653A9" dmnElementRef="_BAD58903-8A3F-4E59-97A6-5EF9EE556C47" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1100" y="180" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_D9EC2000-3461-423E-A53B-E1B448EF0AEA" dmnElementRef="_9BFD036C-AA92-42D8-81E2-F5388762CB9D" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1100" y="-20" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_2726ACE2-208E-4604-A9DD-889F79B4B480" dmnElementRef="_5217ADD1-7850-424A-B136-1F8EC53E3517" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1340" y="-20" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_AE8D645B-44C2-43B8-B25A-C6A58C8777FE" dmnElementRef="_9A168B43-243B-4CF4-B91A-006622ADA016" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1580" y="-20" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A3EFFC38-F207-46CE-9FBB-277151240BD2" dmnElementRef="_E1FAB2DC-A12B-4D65-BC1C-E4CB22765C73" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1220" y="-180" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_2AB5F10A-A559-4C00-8C64-97530319C0BC" dmnElementRef="_1D9E1316-15F0-4BAF-B87A-608C2CB2BDEB" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-60" y="-180" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_61A1E77A-675D-4AD0-A562-DDE920B53664" dmnElementRef="_2ABFF163-081C-47E2-9BD8-A7FF8A647969" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-140" y="-220" width="2140" height="600" />
+        <dmndi:DMNDecisionServiceDividerLine id="_1247C650-F600-4CE0-95FA-9EDFC998FD97">
+          <di:waypoint x="-140" y="-60" />
+          <di:waypoint x="180" y="-60" />
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_9F6B3E73-8F52-4932-B8E2-5A6B4B3EFF16" dmnElementRef="_77AC529A-0893-4959-8F55-C47574881810" sourceElement="_6578D032-0114-4B9E-AE10-584AB0D1E4DE" targetElement="_3505418B-4D0A-43A3-B6FC-6EF516B6FB5B">
+        <di:waypoint x="120" y="200" />
+        <di:waypoint x="280" y="40" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_538C38AC-74D7-4888-A34A-0B3E8021F5D2" dmnElementRef="_5F459E3B-D987-4EB8-8176-2724BD904982" sourceElement="_74C1F8E3-6087-43DB-9892-9943E04473F1" targetElement="_3505418B-4D0A-43A3-B6FC-6EF516B6FB5B">
+        <di:waypoint x="440" y="200" />
+        <di:waypoint x="280" y="40" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_2833D281-C0D4-4019-9E1F-8730E9F68CB4" dmnElementRef="_811255EC-025A-4DB4-85A4-98D32D6D094E" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_6578D032-0114-4B9E-AE10-584AB0D1E4DE">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="120" y="480" />
+        <di:waypoint x="120" y="200" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D367AD9C-442C-4896-B946-86A80AB02991" dmnElementRef="_5C442AD4-6745-426B-9E1D-81E0A3A1BD86" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_74C1F8E3-6087-43DB-9892-9943E04473F1">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="440" y="200" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_0699EA48-0BB1-4C2E-9BDF-FD364FA3AC6D" dmnElementRef="_BAF80FA6-77D1-4113-8F0A-9CA9D4898A9A" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_6E7A2CFD-EF09-44BC-B3C7-470AE218E2F8">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="500" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D497A6CD-9D5C-4E2E-9B67-F20B8123D005" dmnElementRef="_A163D614-B027-4E6C-A0C9-5E750F2E0E16" sourceElement="_3505418B-4D0A-43A3-B6FC-6EF516B6FB5B" targetElement="_6E7A2CFD-EF09-44BC-B3C7-470AE218E2F8">
+        <di:waypoint x="280" y="40" />
+        <di:waypoint x="500" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_3618461B-D424-4C0E-8F40-66ADBA0F0327" dmnElementRef="_8EDB27F2-226E-4915-94A5-E9F320CA68A2" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_047CE0B1-80E1-499A-8B12-388FDF5653A9">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="1180" y="220" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_7A72F554-1D66-48C2-BD8C-3066E8B6E06E" dmnElementRef="_80D8FDDF-9626-4D5E-8436-B99CE4D92AD8" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_D9EC2000-3461-423E-A53B-E1B448EF0AEA">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="1060" y="20" />
+        <di:waypoint x="1180" y="20" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_A859D4C8-2884-4795-A398-C9E58A40FFAA" dmnElementRef="_68960AC3-5895-4AEE-B333-54CC6D0E0CC5" sourceElement="_047CE0B1-80E1-499A-8B12-388FDF5653A9" targetElement="_D9EC2000-3461-423E-A53B-E1B448EF0AEA">
+        <di:waypoint x="1180" y="220" />
+        <di:waypoint x="1180" y="20" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_4A7D9715-2C3E-4884-8FA7-DC877A4FFF74" dmnElementRef="_536D2472-91EA-420B-80F8-1CFA26BBE37F" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_2726ACE2-208E-4604-A9DD-889F79B4B480">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="1420" y="480" />
+        <di:waypoint x="1420" y="20" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_153FC21B-3682-4188-921E-1C3FA50C601B" dmnElementRef="_D0DF4000-89B1-49DC-9EE4-0F5539BE559A" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_AE8D645B-44C2-43B8-B25A-C6A58C8777FE">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="1660" y="480" />
+        <di:waypoint x="1660" y="20" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_3D6B94AA-DAAE-4249-8C76-6C880E47A81D" dmnElementRef="_FFB03E7D-F5D8-43A9-A2E7-B84C7CE7C0CA" sourceElement="_A69A450E-D82D-4F24-991B-47162D6D6504" targetElement="_A3EFFC38-F207-46CE-9FBB-277151240BD2">
+        <di:waypoint x="940" y="20" />
+        <di:waypoint x="1300" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_DF50B6B4-43AC-42B2-BCF7-4AF3C94F8913" dmnElementRef="_62ED839E-1052-466A-A79B-9685115F270F" sourceElement="_D9EC2000-3461-423E-A53B-E1B448EF0AEA" targetElement="_A3EFFC38-F207-46CE-9FBB-277151240BD2">
+        <di:waypoint x="1180" y="20" />
+        <di:waypoint x="1300" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_7CCC916B-A3D1-4496-8A7D-D25A01CAD064" dmnElementRef="_57A9C32D-226B-4B69-AAF8-CE8E99FDEE5C" sourceElement="_2726ACE2-208E-4604-A9DD-889F79B4B480" targetElement="_A3EFFC38-F207-46CE-9FBB-277151240BD2">
+        <di:waypoint x="1420" y="20" />
+        <di:waypoint x="1300" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_EB897015-8DD3-4361-9721-19611DBCFCB0" dmnElementRef="_1A4F55C7-5148-4544-835A-4BD195EA982B" sourceElement="_AE8D645B-44C2-43B8-B25A-C6A58C8777FE" targetElement="_A3EFFC38-F207-46CE-9FBB-277151240BD2">
+        <di:waypoint x="1660" y="20" />
+        <di:waypoint x="1300" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_F2FEE6CD-88C3-480E-9F4C-1AA91A4ABDA8" dmnElementRef="_0108F9F8-0906-45CD-B683-4D7D0B835734" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_2AB5F10A-A559-4C00-8C64-97530319C0BC">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="20" y="480" />
+        <di:waypoint x="20" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_7E51B233-D3D9-4E42-866D-F3522103EE20" dmnElementRef="_84C39C8F-C9E8-4291-A9F7-CA6B86D2DD9A" sourceElement="_3505418B-4D0A-43A3-B6FC-6EF516B6FB5B" targetElement="_2AB5F10A-A559-4C00-8C64-97530319C0BC">
+        <di:waypoint x="280" y="40" />
+        <di:waypoint x="20" y="-140" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_CFE53194-F76C-46D8-B062-2B3B85069823" dmnElementRef="_48D9B99F-C67B-4640-B9ED-808A31928C76" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_A69A450E-D82D-4F24-991B-47162D6D6504">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="940" y="20" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

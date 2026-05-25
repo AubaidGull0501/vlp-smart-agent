@@ -1,0 +1,992 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:kie="https://kie.org/dmn/extensions/1.0" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" namespace="https://kie.org/dmn/_9C451B1B-E807-4D1B-980A-B2CC8DD6064F" id="_5FEDC4CC-9063-428E-B3A3-934B835CCD0B" name="DMN_20E2B48B-9C0F-43AF-87A1-1FD4A311AE0F">
+  <itemDefinition id="_558B1959-91EB-411D-AF17-65021B2A6B88" name="Car Inventory" isCollection="true" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <itemComponent id="_6A01B3BF-84AC-4148-9AA9-0B447AFB40AA" name="Applied Indicator" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_23987872-8CA6-42A6-B889-D1B6C214F2B0" name="Approval" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_7DDE39F3-6AA8-4520-B9DB-55E156B6EDFA" name="Car ID" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_32AF8A1F-5C98-4E7B-AA58-5A4118580F3F" name="Car Price" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_6BC5499B-03C9-473F-B51B-DB6D7262E535" name="Down Payment Threshold" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_12CAE0DF-AA89-490E-B3B4-7B3D31F8C326" name="Upsell Downsell" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_CD046442-9583-4749-AF2D-8D63BD7FC124" name="Question Response" isCollection="true" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+    <itemComponent id="_E0206CE1-67F4-43A0-968E-D3407DAA829D" name="Answer Type" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+      <typeConstraint id="_DB4F618F-8F6C-4E84-9C26-79696D435A8B" kie:constraintType="enumeration">
+        <text>&quot;date&quot;, &quot;number&quot;, &quot;text&quot;, &quot;text{Unemployed Student Employed}&quot;</text>
+      </typeConstraint>
+    </itemComponent>
+    <itemComponent id="_7FAE9DD1-F5A1-4FA5-B615-A594ED4BD805" name="Answer" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>Any</typeRef>
+    </itemComponent>
+    <itemComponent id="_7C61435E-4D99-4631-99AD-C4C8ADD379B1" name="Question Rank" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_469F6F46-228B-4544-B0F8-93DEB5C39B36" name="Question ID" isCollection="false" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/">
+      <typeRef>string</typeRef>
+      <typeConstraint id="_385F09C0-523F-443C-AC46-96E86B9DA28D" kie:constraintType="enumeration">
+        <text>&quot;FQ1 - Country&quot;, &quot;Q1 - Age&quot;, &quot;Q2 - Employment or Income Source&quot;, &quot;Q3 - Gross Monthly Income&quot;, &quot;Q4 - Expenses&quot;, &quot;Q5 - Car Price&quot;, &quot;Q6 - Down Payment&quot;</text>
+      </typeConstraint>
+    </itemComponent>
+  </itemDefinition>
+  <decision name="Expense Ratio" id="_2F77EE8D-E0DB-4122-AF81-40CA5228BCD8">
+    <variable name="Expense Ratio" id="_2E5FE363-8B19-4E5D-8F06-3C94A8E2A249" typeRef="number" />
+    <informationRequirement id="_C961221E-94AB-4CD7-8C3D-155391ED86A0">
+      <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
+    </informationRequirement>
+    <literalExpression id="_FD5BA815-FB96-4FFE-AF13-5F14C128CE1B" typeRef="number" label="Expense Ratio">
+      <text>if count(Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ]) &gt; 0
+   and count(Question Response[ Question ID = &quot;Q4 - Expenses&quot; ]) &gt; 0
+   and number(
+         Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ][1].Answer
+       ) &gt; 0
+then
+   number(
+      Question Response[ Question ID = &quot;Q4 - Expenses&quot; ][1].Answer
+   )
+   /
+   number(
+      Question Response[ Question ID = &quot;Q3 - Gross Monthly Income&quot; ][1].Answer
+   )
+else
+   0</text>
+    </literalExpression>
+  </decision>
+  <decision name="Expense Tier" id="_EE701BFD-F060-4CCE-A5EF-51A5558C93A9">
+    <variable name="Expense Tier" id="_78CD93AF-CCEA-4843-818C-08F3332B00AA" typeRef="string" />
+    <informationRequirement id="_1048146D-38A4-40C4-9A7C-8BD809153FF7">
+      <requiredDecision href="#_2F77EE8D-E0DB-4122-AF81-40CA5228BCD8" />
+    </informationRequirement>
+    <decisionTable id="_777B94B0-B577-4940-A01B-2E2316F43247" typeRef="string" hitPolicy="FIRST" label="Expense Tier">
+      <input id="_9B42BD3C-C9B2-486A-ACBB-0BA5C8FAFAE0">
+        <inputExpression id="_74E5DA79-1268-4535-8A16-8D70226FF9EE" typeRef="number">
+          <text>Expense Ratio</text>
+        </inputExpression>
+      </input>
+      <output id="_EC4FF761-50C6-4AF7-AD5F-F224C25699BB" />
+      <annotation name="Annotations" />
+      <rule id="_C3129BEE-A2D8-4F0B-9409-FC0E12BFCB50">
+        <inputEntry id="_ADB04D2C-A42E-413C-839D-FDCF7D32772D">
+          <text>&gt;0.45</text>
+        </inputEntry>
+        <outputEntry id="_05D934DC-A601-4465-9CE6-0BA4F1985FFD">
+          <text>&quot;Reject&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_D73C76AD-CDA5-4E4B-A44A-8230532E7F15">
+        <inputEntry id="_020CBFB7-5FEA-4151-A220-03A36BE3F7A7">
+          <text>[0.35..0.45]</text>
+        </inputEntry>
+        <outputEntry id="_9F23B3F7-943E-4CF2-B29E-90E096A5748A">
+          <text>&quot;Downsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_AC8F97B3-46C1-44BB-B348-CCDC1CBB990C">
+        <inputEntry id="_24E5F605-F707-4576-8DCB-90742A10AB1C">
+          <text>[0.2..0.35]</text>
+        </inputEntry>
+        <outputEntry id="_120CB76D-F0C6-4EAC-949E-1774686A3003">
+          <text>&quot;Match&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_E42631FC-F5B5-4EDE-9837-8AB30D4F87EF">
+        <inputEntry id="_181C5177-6CA1-4C88-BE39-D94A7CD551FD">
+          <text>&lt;0.2</text>
+        </inputEntry>
+        <outputEntry id="_89FA9B86-7B09-445F-980E-7507177B274D">
+          <text>&quot;Upsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Downpayment Ratio" id="_37987193-A4A7-4D52-80C4-8EC59DC1E770">
+    <variable name="Downpayment Ratio" id="_49E91CBE-BF9A-4697-908A-800664037F63" typeRef="number" />
+    <informationRequirement id="_656737F7-174B-4BA1-8F5E-25F0F0C73DA3">
+      <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
+    </informationRequirement>
+    <literalExpression id="_A30C9096-7E14-4D04-8CAE-2277282FDC22" typeRef="number" label="Downpayment Ratio">
+      <text>if count(Question Response[ Question ID = &quot;Q5 - Car Price&quot; ]) &gt; 0
+   and count(Question Response[ Question ID = &quot;Q6 - Down Payment&quot; ]) &gt; 0
+   and number(
+         Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
+       ) &gt; 0
+then
+   number(
+      Question Response[ Question ID = &quot;Q6 - Down Payment&quot; ][1].Answer
+   )
+   /
+   number(
+      Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
+   )
+else
+   0</text>
+    </literalExpression>
+  </decision>
+  <decision name="Vehicle List" id="_5A7C80E3-3DB2-4BB3-AD43-B5EA34E41C4F">
+    <variable name="Vehicle List" id="_7F8C3E51-785B-4934-8BB8-86D42E357040" typeRef="Any" />
+    <informationRequirement id="_2ECE9766-5A8C-462A-98D9-5B584EF9CC12">
+      <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
+    </informationRequirement>
+    <informationRequirement id="_3AFA4DA9-7726-47B8-8E1F-3CED741FB2C7">
+      <requiredInput href="#_5D97E501-20D8-4357-AEA8-DB1590510C1B" />
+    </informationRequirement>
+    <context id="_6C52883D-229D-49CB-A78F-9D338A3645B0" typeRef="Any" label="Vehicle List">
+      <contextEntry id="_79A8140C-6416-4754-9DCC-D1E26A532129">
+        <variable id="_9E2A7836-1A97-4091-A235-6E5A65DAF3CA" name="VehicleListDT" typeRef="Any" />
+        <functionDefinition id="_FF59035A-AF72-4117-9B2D-FB9725EE2E04" typeRef="Any" kind="FEEL" label="VehicleListDT">
+          <formalParameter id="_0223D20B-0158-4775-B9AD-DE4C1F1D898A" name="QuestionID" typeRef="string" />
+          <formalParameter id="_140214DF-AFBD-4CB6-9567-74C009FE4446" name="answer" typeRef="number" />
+          <formalParameter id="_C5C233B1-679A-4314-BD5D-1BC0B7EB4BF1" name="CarPrice" typeRef="number" />
+          <formalParameter id="_09474E0A-2103-4934-8B43-A57E09877634" name="CarID" typeRef="string" />
+          <decisionTable id="_C4E82A31-2EC5-4496-812C-C72219835435" hitPolicy="UNIQUE" label="ContextEntry-1">
+            <input id="_B5103A8E-E7C1-4138-A63A-51D7D39301B6">
+              <inputExpression id="_3251E610-0A61-416D-B450-4D544D4CF7F2" typeRef="string">
+                <text>QuestionID</text>
+              </inputExpression>
+            </input>
+            <input id="_9B8FA01B-B5C4-4C2A-A45E-322ECC93B9D7">
+              <inputExpression id="_E4CFA78B-4334-41CF-B387-890C235445BA" typeRef="number">
+                <text>answer</text>
+              </inputExpression>
+            </input>
+            <output id="_58C50B70-E5E2-4D05-B25E-FB2D5E179473" name="Applied Indicator" typeRef="boolean" />
+            <output id="_E939E1B4-78F5-4EC7-B3AA-A51B4EA92A37" name="Car Price" typeRef="number" />
+            <output id="_25C2F219-285F-4CB4-B300-07FF924C3D99" name="Downpayment Threshold" typeRef="number" />
+            <output id="_4C0BACF6-685A-40D2-837B-AE70216E5672" name="Car ID" typeRef="string" />
+            <annotation name="Annotations" />
+            <rule id="_E3983CC8-6B6F-45FD-8760-0AF67EEFE1AE">
+              <inputEntry id="_0EC31915-E1AC-4980-8CAE-10EC3FE3D943">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </inputEntry>
+              <inputEntry id="_F711E889-7A27-46DE-AB0C-20799561F061">
+                <text>= CarPrice</text>
+              </inputEntry>
+              <outputEntry id="_5C870249-2FAA-4DD1-8832-85BD954AEFBA">
+                <text>true</text>
+              </outputEntry>
+              <outputEntry id="_779225C6-CECD-4097-B5D5-2BDD6A6D3E83">
+                <text>CarPrice</text>
+              </outputEntry>
+              <outputEntry id="_C0004119-5B3D-42F9-9A58-3EF6668C024F">
+                <text>CarPrice * 0.15</text>
+              </outputEntry>
+              <outputEntry id="_E3FD2557-86F0-4811-A279-939266CD0FEF">
+                <text>CarID</text>
+              </outputEntry>
+              <annotationEntry>
+                <text>// Your annotations here</text>
+              </annotationEntry>
+            </rule>
+            <rule id="_AFABD8A5-2F95-48ED-93AF-674637A1C26A">
+              <inputEntry id="_CF8CCAD3-97E0-4992-93C7-A862F951D7CC">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </inputEntry>
+              <inputEntry id="_84C90CE5-2620-4275-9BE6-F70F74E69D56">
+                <text>not(CarPrice)</text>
+              </inputEntry>
+              <outputEntry id="_91D74282-B85C-4534-8B5C-95B0348E2189">
+                <text>false</text>
+              </outputEntry>
+              <outputEntry id="_385B3577-B3FB-43C8-8FD3-4C2D3634237A">
+                <text>CarPrice</text>
+              </outputEntry>
+              <outputEntry id="_50671738-986E-4A1F-A161-C2A3F075FDFA">
+                <text>CarPrice * 0.15</text>
+              </outputEntry>
+              <outputEntry id="_3C0FD14F-B791-4340-BD46-0D481E5CF5C9">
+                <text>CarID</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+          </decisionTable>
+        </functionDefinition>
+      </contextEntry>
+      <contextEntry id="_B0158AF3-7522-44AD-9752-03DF992914E4">
+        <literalExpression id="_B0DA4E0C-BFFB-46E5-89AB-4A3AB7D45B02" label="Vehicle List">
+          <text>if count(Question Response[ Question ID = &quot;Q5 - Car Price&quot; ]) &gt; 0
+then
+  for car in Car Inventory
+  return VehicleListDT(
+    &quot;Q5 - Car Price&quot;,
+    number(
+      Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
+    ),
+    car.Car Price,
+    car.Car ID
+  )
+else
+  []</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="Downpayment Tier" id="_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4">
+    <variable name="Downpayment Tier" id="_22CE8FA4-EBE1-4D45-85FF-2D708E063074" typeRef="string" />
+    <informationRequirement id="_F269EB3F-A832-4FCB-8284-E96B01676B21">
+      <requiredDecision href="#_37987193-A4A7-4D52-80C4-8EC59DC1E770" />
+    </informationRequirement>
+    <decisionTable id="_9C88F0FB-11E3-400E-BCCA-2D978CC57770" typeRef="string" hitPolicy="UNIQUE" label="Downpayment Tier">
+      <input id="_948A8529-55FC-422B-BFFC-52CC6770D17C">
+        <inputExpression id="_B995FDEF-EB5D-4770-904D-3A32FFFF3ABA" typeRef="number">
+          <text>Downpayment Ratio</text>
+        </inputExpression>
+      </input>
+      <output id="_39EE156E-7815-4EEE-BA48-82E5B9437008" />
+      <annotation name="Annotations" />
+      <rule id="_A480B554-36C5-4AE1-8A18-8FF1047299CC">
+        <inputEntry id="_765A2BDE-C699-4AEA-89F9-B9DD77D39900">
+          <text>&lt;0.15</text>
+        </inputEntry>
+        <outputEntry id="_15CAA38D-B171-440E-A5C7-4EFD1948F6BD">
+          <text>&quot;Reject&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_EDF81EB6-CD24-41F4-B7D1-EAF3EA709EF0">
+        <inputEntry id="_D0F0530A-7673-4128-B9D8-F156CA04FD85">
+          <text>[0.15..0.2]</text>
+        </inputEntry>
+        <outputEntry id="_40ECBBDC-7EE6-4A49-B877-4197A90C137C">
+          <text>&quot;Downsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_E891E152-D8AE-4E56-A47A-0EAC43D7266E">
+        <inputEntry id="_34D4CAFE-E241-41FD-8226-397DF3CDCACA">
+          <text>]0.2..0.3]</text>
+        </inputEntry>
+        <outputEntry id="_47A89245-7599-4C7C-B06F-A5D0C4D49C47">
+          <text>&quot;Match&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_F93C2E48-E9B4-45F6-979D-1F0FA72A8B65">
+        <inputEntry id="_621AC791-D2FB-4730-ABC3-0E4EB57C9030">
+          <text>&gt;0.3</text>
+        </inputEntry>
+        <outputEntry id="_AE98B710-8AAD-43DD-BC50-E145C3AA3DC6">
+          <text>&quot;Upsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Down Payment Acceptability" id="_5FC8CBCC-E4DC-4404-AFC6-7D37A2A366F1">
+    <variable name="Down Payment Acceptability" id="_D7B1FE93-1970-467E-9913-07D5E3E94314" typeRef="Any" />
+    <informationRequirement id="_F33B83C8-7983-41E2-8F41-0EFB0C4F06C7">
+      <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
+    </informationRequirement>
+    <informationRequirement id="_3CDF7732-023B-49ED-950D-5D057647EAE8">
+      <requiredDecision href="#_5A7C80E3-3DB2-4BB3-AD43-B5EA34E41C4F" />
+    </informationRequirement>
+    <literalExpression id="_3C1441B1-0ED1-4FA9-99F2-E7BBCC72F56E" typeRef="Any" label="Down Payment Acceptability">
+      <text>if count(Question Response[ Question ID = &quot;Q6 - Down Payment&quot; ]) &gt; 0
+then
+  for vehicle in Vehicle List
+  return {
+    &quot;Down Payment Acceptability&quot;:
+      if vehicle.Downpayment Threshold &lt;=
+         number(
+           Question Response[ Question ID = &quot;Q6 - Down Payment&quot; ][1].Answer
+         )
+      then &quot;Acceptable&quot;
+      else &quot;Not Acceptable&quot;,
+
+    &quot;Car ID&quot;: vehicle.Car ID
+  }
+else
+  []</text>
+    </literalExpression>
+  </decision>
+  <decision name="Car Approval List" id="_F84B812E-D2B3-4D4C-A2DC-7022C3064750">
+    <variable name="Car Approval List" id="_E45F4D52-4702-4997-9ABA-EA64521291B9" typeRef="Any" />
+    <informationRequirement id="_3AD4A5CB-4535-4086-A1B6-2F2EEFCB783E">
+      <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
+    </informationRequirement>
+    <informationRequirement id="_4C8E4382-153B-4F81-BB85-962D1FE9D54C">
+      <requiredDecision href="#_5FC8CBCC-E4DC-4404-AFC6-7D37A2A366F1" />
+    </informationRequirement>
+    <informationRequirement id="_0F2AFF68-7831-49CA-B2C1-D7DD7E595B4F">
+      <requiredDecision href="#_5A7C80E3-3DB2-4BB3-AD43-B5EA34E41C4F" />
+    </informationRequirement>
+    <context id="_612986A5-7F23-4AC1-ABD0-ECE965B36117" typeRef="Any" label="Car Approval List">
+      <contextEntry id="_02FB17A6-BA36-48B2-BDFE-5FE24545DD6D">
+        <variable id="_A1E4A063-327A-4AE8-B687-05EE9E2C656C" name="CarApprovalListDT" typeRef="Any" />
+        <functionDefinition id="_B0B6D5D6-B67D-450B-8493-6E688B28958F" typeRef="Any" kind="FEEL" label="CarApprovalListDT">
+          <formalParameter id="_07EA5C91-379A-48F3-8544-94A29FAF115C" name="QuestionID" typeRef="string" />
+          <formalParameter id="_D23ACEF7-5BFC-43CA-8C0E-0F17314408C5" name="answer" typeRef="number" />
+          <formalParameter id="_2F629A59-0BCF-47F9-ABEC-06B494DAA6B3" name="VehicleCarPrice" typeRef="number" />
+          <formalParameter id="_CE1DC074-1A5E-4CC9-96A0-15A2D9F23A6C" name="VehicleCarID" typeRef="string" />
+          <formalParameter id="_1C099EE0-384D-42BA-9706-82A506E9CF1F" name="VehicleAppliedIndicator" typeRef="boolean" />
+          <formalParameter id="_215C1F04-6F88-426B-9284-2F9075765DAF" name="DownPaymentAcceptability" typeRef="string" />
+          <formalParameter id="_6A4E5C80-C7EA-4AB1-B271-FDC0D5A58772" name="DownPaymentCarID" typeRef="string" />
+          <decisionTable id="_3BEA9E22-BBF2-4356-BCDC-053006A79F23" hitPolicy="UNIQUE" label="Applied Indicator" typeRef="boolean">
+            <input id="_E8FDF3DB-6D67-47CC-96B6-7EC7BF995480">
+              <inputExpression id="_6DAD1099-E9E3-4583-AF2B-29840E8900B8" typeRef="string">
+                <text>QuestionID</text>
+              </inputExpression>
+            </input>
+            <input id="_FBF64E61-E938-4DA9-A25E-129883B580B0">
+              <inputExpression id="_F5AD068E-006E-48B7-B0EE-389F91797316" typeRef="number">
+                <text>answer</text>
+              </inputExpression>
+            </input>
+            <input id="_90C7F342-C1C6-42A9-A813-A65E7EFF2C1C">
+              <inputExpression id="_C57B56C3-5B7C-471B-8EE3-C286EBB8C402" typeRef="boolean">
+                <text>VehicleAppliedIndicator</text>
+              </inputExpression>
+            </input>
+            <input id="_03AF0C8D-1A24-4F67-A454-F4AB1ADDC463">
+              <inputExpression id="_B584C2C1-602C-4332-8592-FA18312FC292" typeRef="string">
+                <text>DownPaymentCarID</text>
+              </inputExpression>
+            </input>
+            <input id="_187D9F0C-EF74-4058-B0FB-604988ED4E83">
+              <inputExpression id="_A2F809EC-94F1-405D-9103-AABBBF151AA5" typeRef="string">
+                <text>DownPaymentAcceptability</text>
+              </inputExpression>
+            </input>
+            <output id="_8F2E5683-FE13-4FA6-BAD8-5B7ED641FB9E" name="Approval Indicator" typeRef="boolean" />
+            <output id="_AA352048-C5B8-4862-82D0-458CB35945F4" name="Upsell Downsell" typeRef="string" />
+            <annotation name="Annotations" />
+            <rule id="_AEBAA66B-6831-44B9-B87D-6E15C1CA7517">
+              <inputEntry id="_C30289FF-78DB-42BE-B144-4851BC7AF59A">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </inputEntry>
+              <inputEntry id="_8377D71E-1A17-412E-8297-666E35F60958">
+                <text>= VehicleCarPrice</text>
+              </inputEntry>
+              <inputEntry id="_2F9FA425-9721-44DD-971E-D13DC0C195AF">
+                <text>true</text>
+              </inputEntry>
+              <inputEntry id="_CE13D2AC-2316-4DE2-9A55-F05826543802">
+                <text>VehicleCarID</text>
+              </inputEntry>
+              <inputEntry id="_F2AD34F6-3EAE-448F-84A6-D0AA022C28BE">
+                <text>&quot;Acceptable&quot;</text>
+              </inputEntry>
+              <outputEntry id="_88137152-C07F-4A4A-A2FC-834B4964DF01">
+                <text>true</text>
+              </outputEntry>
+              <outputEntry id="_FE6EC9A5-0928-40E6-A359-7F7330F2D7FC">
+                <text>&quot;Match&quot;</text>
+              </outputEntry>
+              <annotationEntry>
+                <text>// Your annotations here</text>
+              </annotationEntry>
+            </rule>
+            <rule id="_E229BEA3-4907-4011-B941-8A844F05733B">
+              <inputEntry id="_28BAE22B-B0CA-49F0-9F24-735F5C7BFDBF">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </inputEntry>
+              <inputEntry id="_16168F9A-C9FE-4F32-ABAE-3ABCFD68F2E4">
+                <text>&gt;VehicleCarPrice</text>
+              </inputEntry>
+              <inputEntry id="_83E36BF1-EB2A-4CF4-8BA7-744A8397AC85">
+                <text>false</text>
+              </inputEntry>
+              <inputEntry id="_8B74D234-7585-4430-93FE-6E0250D46A0C">
+                <text>VehicleCarID</text>
+              </inputEntry>
+              <inputEntry id="_05F450D7-5EC9-4CCD-AEC0-6754D0B25B13">
+                <text>&quot;Acceptable&quot;</text>
+              </inputEntry>
+              <outputEntry id="_FCCC025B-D175-49CB-85FE-457ECD825040">
+                <text>false</text>
+              </outputEntry>
+              <outputEntry id="_1E871CCA-E447-4E38-90E9-5CD5183D5104">
+                <text>&quot;Downsell&quot;</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+            <rule id="_ECFFB2DE-552F-49C6-B695-DA91E594C816">
+              <inputEntry id="_2DA59BF6-7F30-4E32-9794-CEC2B3C9B67C">
+                <text>&quot;Q5 - Car Price&quot;</text>
+              </inputEntry>
+              <inputEntry id="_7C586CC1-D680-43C0-9A5F-9E590AC8CB92">
+                <text>&lt;VehicleCarPrice</text>
+              </inputEntry>
+              <inputEntry id="_035B5F4F-9AD7-4B64-8A83-612BAD12BE4C">
+                <text>false</text>
+              </inputEntry>
+              <inputEntry id="_2DF668AE-176A-4AA8-A316-12990BDFAA9C">
+                <text>VehicleCarID</text>
+              </inputEntry>
+              <inputEntry id="_A22251CE-C01E-4901-B349-1B6DF09682CB">
+                <text>&quot;Acceptable&quot;</text>
+              </inputEntry>
+              <outputEntry id="_F014E3B9-E56E-4D43-B80A-2D02D0C8EAFB">
+                <text>false</text>
+              </outputEntry>
+              <outputEntry id="_1A7C8396-B1CF-49ED-AB57-D9D1EAD3AFCE">
+                <text>&quot;Upsell&quot;</text>
+              </outputEntry>
+              <annotationEntry>
+                <text></text>
+              </annotationEntry>
+            </rule>
+          </decisionTable>
+        </functionDefinition>
+      </contextEntry>
+      <contextEntry id="_D0DCF09B-A162-47F5-88D7-D2E0856AD48E">
+        <literalExpression id="_72782A48-BA0B-4401-A461-90ECAA36DF26" label="Vehicle List">
+          <text>if count(Question Response[ Question ID = &quot;Q5 - Car Price&quot; ]) &gt; 0
+then
+  for vehicle in Vehicle List
+  return CarApprovalListDT(
+    &quot;Q5 - Car Price&quot;,
+    number(
+      Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
+    ),
+    vehicle.Car Price,
+    vehicle.Car ID,
+    vehicle.Applied Indicator,
+    Down Payment Acceptability[1].Down Payment Acceptability,
+    Down Payment Acceptability[1].Car ID
+  )
+else
+  []</text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="Approval Type" id="_56233749-DE10-4FC4-B147-1A256C689F8D">
+    <variable name="Approval Type" id="_38B31BE6-EC8F-4B09-8678-0DBC5B617E78" typeRef="string" />
+    <informationRequirement id="_02C3B7A0-AA88-470E-B0F6-4E43053014E1">
+      <requiredDecision href="#_EE701BFD-F060-4CCE-A5EF-51A5558C93A9" />
+    </informationRequirement>
+    <informationRequirement id="_8745F178-F3FF-4007-AFFA-50CEA51342B9">
+      <requiredDecision href="#_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4" />
+    </informationRequirement>
+    <decisionTable id="_CA250138-61FF-493B-8CC1-2265EA186497" typeRef="string" hitPolicy="UNIQUE" label="Approval Type">
+      <input id="_D5525DF6-3AB1-4BC8-A7BD-328D7DBE0155">
+        <inputExpression id="_8D332C9A-3D50-4288-8523-A2EFF3DFDC73" typeRef="string">
+          <text>Expense Tier</text>
+        </inputExpression>
+      </input>
+      <input id="_4D511299-B27E-4320-A2A8-16966591B955">
+        <inputExpression id="_BF773A5F-86DC-4B26-90E9-89757D63DEE4" typeRef="string">
+          <text>Downpayment Tier</text>
+        </inputExpression>
+      </input>
+      <output id="_449FFDA9-B980-44F3-8ACA-E9BF9B4E0109" />
+      <annotation name="Annotations" />
+      <rule id="_64BC77D3-AA26-46E4-AD60-C9C318AD5B24">
+        <inputEntry id="_508CF967-677D-4AAF-A1A0-895CAC3CC61F">
+          <text>&quot;Reject&quot;</text>
+        </inputEntry>
+        <inputEntry id="_ABC7DE74-01B6-44FB-ABD8-68B456D6E247">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_820ADAC8-4FB1-4533-B6D0-3BF5BF7458EB">
+          <text>&quot;Reject&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_A1C9CDB2-8477-4349-8114-A44D28A38239">
+        <inputEntry id="_3F1E98C3-4BDB-4F0F-ABD2-0F21CD85FC9B">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_ADFC145B-1FCE-4413-A51F-29157F620E3B">
+          <text>&quot;Reject&quot;</text>
+        </inputEntry>
+        <outputEntry id="_B87FBF01-8619-4A8A-89A5-61BA18487256">
+          <text>&quot;Reject&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_907FDB40-967F-41D8-9B90-7E239B44E908">
+        <inputEntry id="_258584E1-02CE-47E2-A000-0BF762AD51B3">
+          <text>&quot;Upsell&quot;</text>
+        </inputEntry>
+        <inputEntry id="_9FE651A4-D3FE-4F9D-888C-C6DF418E551A">
+          <text>&quot;Upsell&quot;</text>
+        </inputEntry>
+        <outputEntry id="_F6B4E286-109F-4BCB-80A6-A9A92CF49DE2">
+          <text>&quot;Upsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_F6A49FFE-7C2B-4874-8D61-8F7F651F8B45">
+        <inputEntry id="_8D4F7346-FABF-4455-9522-319846E09AA4">
+          <text>&quot;Downsell&quot;</text>
+        </inputEntry>
+        <inputEntry id="_E0872921-3547-430C-9F6E-2ED50F5EDFF3">
+          <text>not(&quot;Reject&quot;)</text>
+        </inputEntry>
+        <outputEntry id="_1D2411E6-C513-4D1A-A791-1D2FF88ED9A0">
+          <text>&quot;Downsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_DE805A9C-52EB-4428-B271-272284905F1A">
+        <inputEntry id="_3BC4BC68-AF09-49CA-84CB-62C753D7B6DE">
+          <text>not(&quot;Reject&quot;)</text>
+        </inputEntry>
+        <inputEntry id="_F117FDF0-F88E-46DC-83DD-7AEAB6176534">
+          <text>&quot;Downsell&quot;</text>
+        </inputEntry>
+        <outputEntry id="_6D76D67E-F03D-46A0-AB53-93D94CEA995A">
+          <text>&quot;Downsell&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_5DD2F1FF-D208-4A6C-B895-67DA24CB42EE">
+        <inputEntry id="_DBF57C55-C416-4C86-AA3D-F008C3388735">
+          <text>&quot;Match&quot;</text>
+        </inputEntry>
+        <inputEntry id="_3CB870AD-004C-4B26-B531-6C051DB613B0">
+          <text>not in [&quot;Downsell&quot;, &quot;Reject&quot;]</text>
+        </inputEntry>
+        <outputEntry id="_D2E99EDC-F203-4F71-B70D-D084C31DC4A8">
+          <text>&quot;Match&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_47A5C2AE-8A35-446A-B7A8-E3E9304608A5">
+        <inputEntry id="_04FF834A-FDE9-4C54-A02A-BB20B967F005">
+          <text>not in [&quot;Downsell&quot;, &quot;Reject&quot;]</text>
+        </inputEntry>
+        <inputEntry id="_F4100B5F-A840-4B81-9A1F-71D5D9EBCEA1">
+          <text>&quot;Match&quot;</text>
+        </inputEntry>
+        <outputEntry id="_617A2D70-04BE-40AF-B59C-26D2748898C5">
+          <text>&quot;Match&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Customer Elegibility" id="_8DF1ABD2-64A6-465B-A931-AB4CA12FFF34">
+    <variable name="Customer Elegibility" id="_493AA2C7-8FDB-47B0-8B19-E94DB66B0C7F" typeRef="string" />
+    <informationRequirement id="_EA0C7101-4CE4-4DDC-AF2C-5BDF005D2EAD">
+      <requiredDecision href="#_5FC8CBCC-E4DC-4404-AFC6-7D37A2A366F1" />
+    </informationRequirement>
+    <knowledgeRequirement id="_F891755B-5686-41D3-85DA-F81CDC9E85C9">
+      <requiredKnowledge href="#_CD4D78C3-C0DE-40FB-A6A3-FD552566B239" />
+    </knowledgeRequirement>
+    <context id="_650C302F-070A-4A34-810C-44A05C5D0AC2" typeRef="string" label="Customer Elegibility">
+      <contextEntry id="_57C75289-6B3C-4149-B33A-491CFBEC8692">
+        <variable id="_55F9A595-D673-4B2B-8DBA-4070D098F250" name="CustomrEligibilityDT" typeRef="string" />
+        <functionDefinition id="_32E23AB3-8278-4F0A-8941-7AEBA6DEB6FF" typeRef="string" kind="FEEL" label="CustomrEligibilityDT">
+          <formalParameter id="_5A057F3D-D71C-4C9B-B2EE-D95082577705" name="ApplicationAction" typeRef="string" />
+          <formalParameter id="_260BE6EE-7137-490E-9266-FBA35DB73A17" name="DownPaymentAcceptability" typeRef="string" />
+          <decisionTable id="_F92B267B-650A-4853-ACD7-E8F5918EB055" typeRef="string" hitPolicy="FIRST" label="Customer Eligibility">
+            <input id="_F6016747-349C-4250-AAD4-A6D09930D2C7">
+              <inputExpression id="_09C62167-7EF1-465F-A035-6500103671CE" typeRef="string">
+                <text>ApplicationAction</text>
+              </inputExpression>
+            </input>
+            <input id="_69D98CDE-334B-4B3B-BC9A-EC0654222323">
+              <inputExpression id="_625BF048-3E30-40A1-AB31-2A373637D476" typeRef="string">
+                <text>DownPaymentAcceptability</text>
+              </inputExpression>
+            </input>
+            <output id="_C177695D-8876-4FB9-A6E5-EEF270422C31" />
+            <annotation name="Annotations" />
+            <rule id="_3BAC7FCB-E2F6-49E4-89AE-17BC0F79DC46">
+              <inputEntry id="_0BDA5796-0B00-4757-810B-CFF726BE38B7">
+                <text>&quot;Continue&quot;</text>
+              </inputEntry>
+              <inputEntry id="_3269657A-7C5A-4DF8-BE38-376A8BC644C8">
+                <text>&quot;Acceptable&quot;</text>
+              </inputEntry>
+              <outputEntry id="_0AE87CA4-22F0-47D5-8430-0209A4F35A77">
+                <text>&quot;Eligible&quot;</text>
+              </outputEntry>
+              <annotationEntry>
+                <text>// Your annotations here</text>
+              </annotationEntry>
+            </rule>
+          </decisionTable>
+        </functionDefinition>
+      </contextEntry>
+      <contextEntry id="_4E00A1D2-D025-46CA-A60B-DD254320E4B8">
+        <literalExpression id="_37CCADDF-810E-42E3-B313-DA4EC9199FAF" label="Customer Elegibility">
+          <text>for element in 1..count(Down Payment Acceptability) return
+CustomrEligibilityDT(
+Service To Call,
+Down Payment Acceptability[element].Down Payment Acceptability)
+    </text>
+        </literalExpression>
+      </contextEntry>
+    </context>
+  </decision>
+  <decision name="Application Action" id="_79765390-F120-4DBB-BE05-85346DD87350">
+    <variable name="Application Action" id="_EF045D29-2D93-4932-B9A3-B1131A3478E4" typeRef="Any" />
+    <informationRequirement id="_408C1C8F-0618-46F8-83F0-ECC00A91CBE1">
+      <requiredDecision href="#_56233749-DE10-4FC4-B147-1A256C689F8D" />
+    </informationRequirement>
+    <informationRequirement id="_64433524-F91C-4450-9F44-3ED960A48F3D">
+      <requiredDecision href="#_8DF1ABD2-64A6-465B-A931-AB4CA12FFF34" />
+    </informationRequirement>
+    <decisionTable id="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C" typeRef="Any" hitPolicy="UNIQUE" label="Application Action">
+      <input id="_1A748D9A-C812-4383-8FC9-8FDF959B1E6E">
+        <inputExpression id="_86C0E35B-CDA6-4D12-B82A-5781CEDB21E0" typeRef="string">
+          <text>Approval Type</text>
+        </inputExpression>
+      </input>
+      <input id="_37EA0F4E-AB90-496C-ABB4-8D464EFE7A3A">
+        <inputExpression id="_A3DCF5D5-7846-4BA6-875D-918E7E556272" typeRef="string">
+          <text>Customer Elegibility</text>
+        </inputExpression>
+      </input>
+      <output id="_C6C5DF98-05FE-4E74-A1DC-A2300D5DD457" name="Message" typeRef="string" />
+      <output id="_E55EEBBA-12CB-4FE2-A10B-ECCA5805CE5E" name="Reason" typeRef="string" />
+      <annotation name="Annotations" />
+      <rule id="_B3CEDD55-E43B-44B7-BFFE-6EAD35D9B0FF">
+        <inputEntry id="_D1D361D9-C9E9-4555-8913-AAF3C5F429C4">
+          <text>&quot;Not Eligible&quot;</text>
+        </inputEntry>
+        <inputEntry id="_3CF4ECEA-5572-482C-945D-8424F4BC1E6E">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_16EE2121-63E0-478C-9EF5-BE372A46668F">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_ECBCF732-98A8-4CDB-98DD-DF9C75E14132">
+          <text>&quot;Unfortunately the amount of the down payment is not adequate for the car you are interested in.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_823068E5-E122-44A3-844D-20E1CDF9D204">
+        <inputEntry id="_70611EFC-7DE6-4141-A17E-C6C0FB3E6572">
+          <text>&quot;Not Eligible&quot;</text>
+        </inputEntry>
+        <inputEntry id="_381A99EE-4EA6-4425-A051-FE0E574FE891">
+          <text>&quot;Reject&quot;</text>
+        </inputEntry>
+        <outputEntry id="_0D60F534-6675-46C4-9A6D-060376F31CA2">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_69240C9B-17ED-4390-B99D-DD274F193135">
+          <text>&quot;Unfortunately the amount of the down payment is not adequate for the car you are interested in.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+      <rule id="_6C29F8A2-2B89-461B-A7B8-B2A35DD8DC32">
+        <inputEntry id="_D69DEEC4-981E-46EE-80A5-0AF0E68F9E92">
+          <text>&quot;Eligible&quot;</text>
+        </inputEntry>
+        <inputEntry id="_3F91C4A9-F2C8-4BE1-8CCB-2C0064E0848B">
+          <text>&quot;Reject&quot;</text>
+        </inputEntry>
+        <outputEntry id="_B26D3483-8FB3-4316-BD35-0A0FEF83B92C">
+          <text>&quot;Stop Application&quot;</text>
+        </outputEntry>
+        <outputEntry id="_5EFCAAC4-65FE-4776-A03D-815F195E9AA1">
+          <text>&quot;Unfortunately the amount of the down payment is not adequate for the car you are interested in.&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text></text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision name="Smart Agent Output" id="_963CF110-E66B-44D2-BC39-4CD6D3E70388">
+    <variable name="Smart Agent Output" id="_0D28F1A9-FF93-4FDA-A297-5D52E69ED1BF" />
+    <informationRequirement id="_1F043286-A455-44E1-88F8-5B651BA3B79A">
+      <requiredDecision href="#_56233749-DE10-4FC4-B147-1A256C689F8D" />
+    </informationRequirement>
+    <informationRequirement id="_C8678C5E-DA2E-4632-870A-158A30890725">
+      <requiredDecision href="#_8DF1ABD2-64A6-465B-A931-AB4CA12FFF34" />
+    </informationRequirement>
+    <informationRequirement id="_BFAC8701-9399-4531-8EC0-61C981D878FD">
+      <requiredDecision href="#_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4" />
+    </informationRequirement>
+    <informationRequirement id="_9046816B-5A7E-47BD-BF0D-3A063F62FB19">
+      <requiredDecision href="#_F84B812E-D2B3-4D4C-A2DC-7022C3064750" />
+    </informationRequirement>
+  </decision>
+  <businessKnowledgeModel name="Service To Call" id="_CD4D78C3-C0DE-40FB-A6A3-FD552566B239">
+    <variable name="Service To Call" id="_6C08242E-E701-470E-AA8F-F698BF4DC5AC" typeRef="string" />
+    <encapsulatedLogic label="Service To Call" typeRef="string" id="_8348C923-3A20-416C-B25F-A4354BF4BDCF" kind="FEEL">
+      <literalExpression id="_F708A629-EBF1-4E43-98DC-2598668109DE" label="Return">
+        <text>&quot;Continue&quot;</text>
+      </literalExpression>
+    </encapsulatedLogic>
+  </businessKnowledgeModel>
+  <inputData name="Question Response" id="_429AD9DA-2FB1-4721-AC84-3245B6753C32">
+    <variable name="Question Response" id="_5D11BA0C-9D3E-48F1-AB3E-C9DD744F2C56" typeRef="Question Response" />
+  </inputData>
+  <inputData name="Car Inventory" id="_5D97E501-20D8-4357-AEA8-DB1590510C1B">
+    <variable name="Car Inventory" id="_C8412463-2DD3-4EBC-82F4-8B130189B5E9" typeRef="Car Inventory" />
+  </inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_9F2B129D-B036-4E5B-9ED1-C9449C7EEE75" name="Default DRD" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_FD5BA815-FB96-4FFE-AF13-5F14C128CE1B">
+            <kie:width>1358</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_777B94B0-B577-4940-A01B-2E2316F43247">
+            <kie:width>60</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_A30C9096-7E14-4D04-8CAE-2277282FDC22">
+            <kie:width>787</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_6C52883D-229D-49CB-A78F-9D338A3645B0">
+            <kie:width>120</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_B0DA4E0C-BFFB-46E5-89AB-4A3AB7D45B02">
+            <kie:width>1411</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_C4E82A31-2EC5-4496-812C-C72219835435">
+            <kie:width>60</kie:width>
+            <kie:width>176</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>176</kie:width>
+            <kie:width>150</kie:width>
+            <kie:width>149</kie:width>
+            <kie:width>149</kie:width>
+            <kie:width>359</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_9C88F0FB-11E3-400E-BCCA-2D978CC57770">
+            <kie:width>60</kie:width>
+            <kie:width>298</kie:width>
+            <kie:width>288</kie:width>
+            <kie:width>175</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_3C1441B1-0ED1-4FA9-99F2-E7BBCC72F56E">
+            <kie:width>930</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_612986A5-7F23-4AC1-ABD0-ECE965B36117">
+            <kie:width>120</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_72782A48-BA0B-4401-A461-90ECAA36DF26">
+            <kie:width>1586</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_3BEA9E22-BBF2-4356-BCDC-053006A79F23">
+            <kie:width>60</kie:width>
+            <kie:width>187</kie:width>
+            <kie:width>159</kie:width>
+            <kie:width>169</kie:width>
+            <kie:width>155</kie:width>
+            <kie:width>169</kie:width>
+            <kie:width>158</kie:width>
+            <kie:width>106</kie:width>
+            <kie:width>381</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_CA250138-61FF-493B-8CC1-2265EA186497">
+            <kie:width>60</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_650C302F-070A-4A34-810C-44A05C5D0AC2">
+            <kie:width>120</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_F92B267B-650A-4853-ACD7-E8F5918EB055">
+            <kie:width>60</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>118</kie:width>
+            <kie:width>240</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_37CCADDF-810E-42E3-B313-DA4EC9199FAF">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_F708A629-EBF1-4E43-98DC-2598668109DE">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C">
+            <kie:width>60</kie:width>
+            <kie:width>334</kie:width>
+            <kie:width>254</kie:width>
+            <kie:width>180</kie:width>
+            <kie:width>190</kie:width>
+            <kie:width>262</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_3D568EF4-47C6-4F8F-9E20-B2D2A043F946" dmnElementRef="_2F77EE8D-E0DB-4122-AF81-40CA5228BCD8" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="340" y="420" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_419289C3-C446-417E-96D3-1584F1A4C044" dmnElementRef="_429AD9DA-2FB1-4721-AC84-3245B6753C32" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="700" y="640" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_40530FF4-41B4-416E-8599-C37086AB5A23" dmnElementRef="_EE701BFD-F060-4CCE-A5EF-51A5558C93A9" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="340" y="260" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_D047A8C5-F807-4531-B7F6-ED64ACAE5247" dmnElementRef="_37987193-A4A7-4D52-80C4-8EC59DC1E770" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="700" y="420" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F" dmnElementRef="_5A7C80E3-3DB2-4BB3-AD43-B5EA34E41C4F" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1140" y="420" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" dmnElementRef="_5D97E501-20D8-4357-AEA8-DB1590510C1B" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1140" y="640" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_2CAFA059-2867-4899-97A9-2222109595CD" dmnElementRef="_CD4D78C3-C0DE-40FB-A6A3-FD552566B239" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="520" y="260" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_E80CCF75-7F1D-4835-B5A3-625471B111BD" dmnElementRef="_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="700" y="260" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_40D9A742-10A7-40BC-BFF6-FDDB95BEE047" dmnElementRef="_5FC8CBCC-E4DC-4404-AFC6-7D37A2A366F1" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="960" y="260" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_9D7AB411-8D12-4DC1-8CFF-FA9E8B4ECB3A" dmnElementRef="_F84B812E-D2B3-4D4C-A2DC-7022C3064750" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="1140" y="60" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_B12DB232-F4CE-4EB5-BBCC-7A99101D2989" dmnElementRef="_56233749-DE10-4FC4-B147-1A256C689F8D" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="340" y="60" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_D1315241-4497-4504-81BB-7008A492024E" dmnElementRef="_8DF1ABD2-64A6-465B-A931-AB4CA12FFF34" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="700" y="60" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_55D16747-9E20-42DF-A97F-12CEC4D78E05" dmnElementRef="_79765390-F120-4DBB-BE05-85346DD87350" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="540" y="-140" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_CB659B84-A439-4427-A9F4-F1A3AFCCB63E" dmnElementRef="_963CF110-E66B-44D2-BC39-4CD6D3E70388" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="940" y="-140" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_368BA9B0-A413-4A96-836D-08C0128F386B" dmnElementRef="_C961221E-94AB-4CD7-8C3D-155391ED86A0" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_3D568EF4-47C6-4F8F-9E20-B2D2A043F946">
+        <di:waypoint x="780" y="680" />
+        <di:waypoint x="420" y="680" />
+        <di:waypoint x="420" y="460" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_EB05D185-37C8-4B1C-8915-1E648487D75E" dmnElementRef="_1048146D-38A4-40C4-9A7C-8BD809153FF7" sourceElement="_3D568EF4-47C6-4F8F-9E20-B2D2A043F946" targetElement="_40530FF4-41B4-416E-8599-C37086AB5A23">
+        <di:waypoint x="420" y="460" />
+        <di:waypoint x="420" y="300" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_00056DDE-BE0B-47B8-BD5E-DE4A95E1DAEF" dmnElementRef="_656737F7-174B-4BA1-8F5E-25F0F0C73DA3" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_D047A8C5-F807-4531-B7F6-ED64ACAE5247">
+        <di:waypoint x="780" y="680" />
+        <di:waypoint x="780" y="460" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_2AA7232F-910C-4A70-89A5-476A603878D6" dmnElementRef="_2ECE9766-5A8C-462A-98D9-5B584EF9CC12" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F">
+        <di:waypoint x="780" y="680" />
+        <di:waypoint x="1100" y="460" />
+        <di:waypoint x="1220" y="460" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_FDEAF8AC-5BDF-4D2E-9EE4-50AD8F69D872" dmnElementRef="_3AFA4DA9-7726-47B8-8E1F-3CED741FB2C7" sourceElement="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" targetElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F">
+        <di:waypoint x="1220" y="680" />
+        <di:waypoint x="1220" y="460" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D6C48177-937C-49F5-90D2-4B7D5B41A180" dmnElementRef="_F269EB3F-A832-4FCB-8284-E96B01676B21" sourceElement="_D047A8C5-F807-4531-B7F6-ED64ACAE5247" targetElement="_E80CCF75-7F1D-4835-B5A3-625471B111BD">
+        <di:waypoint x="780" y="460" />
+        <di:waypoint x="780" y="300" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_F7F4DF96-1EAA-483B-9BDB-94E78EB8CC3A" dmnElementRef="_F33B83C8-7983-41E2-8F41-0EFB0C4F06C7" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_40D9A742-10A7-40BC-BFF6-FDDB95BEE047">
+        <di:waypoint x="780" y="680" />
+        <di:waypoint x="1040" y="300" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1129D3FE-947E-4312-8F67-E5D7D20665DB" dmnElementRef="_3CDF7732-023B-49ED-950D-5D057647EAE8" sourceElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F" targetElement="_40D9A742-10A7-40BC-BFF6-FDDB95BEE047">
+        <di:waypoint x="1220" y="460" />
+        <di:waypoint x="1040" y="300" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_498F95AE-E5A9-4AE0-803A-10B255850693" dmnElementRef="_3AD4A5CB-4535-4086-A1B6-2F2EEFCB783E" sourceElement="_419289C3-C446-417E-96D3-1584F1A4C044" targetElement="_9D7AB411-8D12-4DC1-8CFF-FA9E8B4ECB3A">
+        <di:waypoint x="780" y="680" />
+        <di:waypoint x="1160" y="360" />
+        <di:waypoint x="1220" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_2D5DBC49-71F3-4627-86A8-0B0B05CE38FC" dmnElementRef="_4C8E4382-153B-4F81-BB85-962D1FE9D54C" sourceElement="_40D9A742-10A7-40BC-BFF6-FDDB95BEE047" targetElement="_9D7AB411-8D12-4DC1-8CFF-FA9E8B4ECB3A">
+        <di:waypoint x="1040" y="300" />
+        <di:waypoint x="1220" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D164FA7D-DE3F-4F28-B327-1BD14E1A86ED" dmnElementRef="_0F2AFF68-7831-49CA-B2C1-D7DD7E595B4F" sourceElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F" targetElement="_9D7AB411-8D12-4DC1-8CFF-FA9E8B4ECB3A">
+        <di:waypoint x="1220" y="460" />
+        <di:waypoint x="1220" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_D9CAFDF7-C62A-4026-84B3-BCAB360C78F0" dmnElementRef="_02C3B7A0-AA88-470E-B0F6-4E43053014E1" sourceElement="_40530FF4-41B4-416E-8599-C37086AB5A23" targetElement="_B12DB232-F4CE-4EB5-BBCC-7A99101D2989">
+        <di:waypoint x="420" y="300" />
+        <di:waypoint x="420" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_817B71DE-8FEA-43D4-B730-D0B3A1ED783D" dmnElementRef="_8745F178-F3FF-4007-AFFA-50CEA51342B9" sourceElement="_E80CCF75-7F1D-4835-B5A3-625471B111BD" targetElement="_B12DB232-F4CE-4EB5-BBCC-7A99101D2989">
+        <di:waypoint x="780" y="300" />
+        <di:waypoint x="420" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_52988644-4C79-48D8-84FF-0B819D22BC40" dmnElementRef="_F891755B-5686-41D3-85DA-F81CDC9E85C9" sourceElement="_2CAFA059-2867-4899-97A9-2222109595CD" targetElement="_D1315241-4497-4504-81BB-7008A492024E">
+        <di:waypoint x="600" y="300" />
+        <di:waypoint x="780" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_E96B8F43-DB09-4CB1-93B8-5A2926894AA8" dmnElementRef="_EA0C7101-4CE4-4DDC-AF2C-5BDF005D2EAD" sourceElement="_40D9A742-10A7-40BC-BFF6-FDDB95BEE047" targetElement="_D1315241-4497-4504-81BB-7008A492024E">
+        <di:waypoint x="1040" y="300" />
+        <di:waypoint x="780" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_A99C64B1-9362-440F-B6DE-1B442B3147F7" dmnElementRef="_408C1C8F-0618-46F8-83F0-ECC00A91CBE1" sourceElement="_B12DB232-F4CE-4EB5-BBCC-7A99101D2989" targetElement="_55D16747-9E20-42DF-A97F-12CEC4D78E05">
+        <di:waypoint x="420" y="100" />
+        <di:waypoint x="620" y="-100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_76022283-5511-49C4-B374-7B8ACD31CC51" dmnElementRef="_64433524-F91C-4450-9F44-3ED960A48F3D" sourceElement="_D1315241-4497-4504-81BB-7008A492024E" targetElement="_55D16747-9E20-42DF-A97F-12CEC4D78E05">
+        <di:waypoint x="780" y="100" />
+        <di:waypoint x="620" y="-100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_7BDB7152-8058-464A-A139-0428F56A74C9" dmnElementRef="_1F043286-A455-44E1-88F8-5B651BA3B79A" sourceElement="_B12DB232-F4CE-4EB5-BBCC-7A99101D2989" targetElement="_CB659B84-A439-4427-A9F4-F1A3AFCCB63E">
+        <di:waypoint x="420" y="100" />
+        <di:waypoint x="1020" y="-100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1F0A694D-ADA6-4CCF-8A43-F0D3C5BE774F" dmnElementRef="_C8678C5E-DA2E-4632-870A-158A30890725" sourceElement="_D1315241-4497-4504-81BB-7008A492024E" targetElement="_CB659B84-A439-4427-A9F4-F1A3AFCCB63E">
+        <di:waypoint x="780" y="100" />
+        <di:waypoint x="1020" y="-100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_678016B2-66FC-47A7-B789-A90D7FCD723B" dmnElementRef="_BFAC8701-9399-4531-8EC0-61C981D878FD" sourceElement="_E80CCF75-7F1D-4835-B5A3-625471B111BD" targetElement="_CB659B84-A439-4427-A9F4-F1A3AFCCB63E">
+        <di:waypoint x="780" y="300" />
+        <di:waypoint x="1020" y="120" />
+        <di:waypoint x="1020" y="-100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_289E6A25-971A-4539-8747-2B7023179942" dmnElementRef="_9046816B-5A7E-47BD-BF0D-3A063F62FB19" sourceElement="_9D7AB411-8D12-4DC1-8CFF-FA9E8B4ECB3A" targetElement="_CB659B84-A439-4427-A9F4-F1A3AFCCB63E">
+        <di:waypoint x="1220" y="100" />
+        <di:waypoint x="1220" y="-100" />
+        <di:waypoint x="1020" y="-100" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
