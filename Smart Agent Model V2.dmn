@@ -425,7 +425,7 @@ else
                 <text>&quot;Q5 - Car Price&quot;</text>
               </inputEntry>
               <inputEntry id="_16168F9A-C9FE-4F32-ABAE-3ABCFD68F2E4">
-                <text>&gt;VehicleCarPrice</text>
+                <text>&gt; VehicleCarPrice</text>
               </inputEntry>
               <inputEntry id="_83E36BF1-EB2A-4CF4-8BA7-744A8397AC85">
                 <text>false</text>
@@ -457,7 +457,7 @@ else
                 <text>&quot;Q5 - Car Price&quot;</text>
               </inputEntry>
               <inputEntry id="_7C586CC1-D680-43C0-9A5F-9E590AC8CB92">
-                <text>&lt;VehicleCarPrice</text>
+                <text>&lt; VehicleCarPrice</text>
               </inputEntry>
               <inputEntry id="_035B5F4F-9AD7-4B64-8A83-612BAD12BE4C">
                 <text>false</text>
@@ -519,7 +519,7 @@ else
     <informationRequirement id="_8745F178-F3FF-4007-AFFA-50CEA51342B9">
       <requiredDecision href="#_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4" />
     </informationRequirement>
-    <decisionTable id="_CA250138-61FF-493B-8CC1-2265EA186497" typeRef="string" hitPolicy="UNIQUE" label="Approval Type">
+    <decisionTable id="_CA250138-61FF-493B-8CC1-2265EA186497" typeRef="string" hitPolicy="FIRST" label="Approval Type">
       <input id="_D5525DF6-3AB1-4BC8-A7BD-328D7DBE0155">
         <inputExpression id="_8D332C9A-3D50-4288-8523-A2EFF3DFDC73" typeRef="string">
           <text>Expense Tier</text>
@@ -607,7 +607,7 @@ else
           <text>&quot;Match&quot;</text>
         </inputEntry>
         <inputEntry id="_3CB870AD-004C-4B26-B531-6C051DB613B0">
-          <text>not in [&quot;Downsell&quot;, &quot;Reject&quot;]</text>
+          <text>not(&quot;Downsell&quot;, &quot;Reject&quot;)</text>
         </inputEntry>
         <outputEntry id="_D2E99EDC-F203-4F71-B70D-D084C31DC4A8">
           <text>&quot;Match&quot;</text>
@@ -618,7 +618,7 @@ else
       </rule>
       <rule id="_47A5C2AE-8A35-446A-B7A8-E3E9304608A5">
         <inputEntry id="_04FF834A-FDE9-4C54-A02A-BB20B967F005">
-          <text>not in [&quot;Downsell&quot;, &quot;Reject&quot;]</text>
+          <text>not(&quot;Downsell&quot;, &quot;Reject&quot;)</text>
         </inputEntry>
         <inputEntry id="_F4100B5F-A840-4B81-9A1F-71D5D9EBCEA1">
           <text>&quot;Match&quot;</text>
