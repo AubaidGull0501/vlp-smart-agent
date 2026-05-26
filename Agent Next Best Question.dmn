@@ -423,8 +423,7 @@ else
     <literalExpression id="_B6AED52E-B6A3-45AB-AEBF-0F2DD9C4C4A2" typeRef="boolean" label="All Answered Rule">
       <text>if count(Question Response) &gt;= 6 and
    count(Question Response) &lt;= 7 and
-   every q in Question Response satisfies q.Answer != null and q.Answer != &quot;&quot; and
-   Question Ranking List = null
+   every q in Question Response satisfies q.Answer != null and q.Answer != &quot;&quot; 
 then true
 else false</text>
     </literalExpression>
@@ -455,7 +454,7 @@ else &quot;Acceptable&quot;</text>
   </decision>
   <decision name="Expense Threshold" id="_BAD58903-8A3F-4E59-97A6-5EF9EE556C47">
     <variable name="Expense Threshold" id="_2A85C342-4F40-41AE-AA2F-6BA7FBC8CF87" typeRef="number" />
-    <informationRequirement id="_8EDB27F2-226E-4915-94A5-E9F320CA68A2">
+    <informationRequirement id="_69B92DCF-33FB-4121-BC0C-39E9558CDBFE">
       <requiredInput href="#_B550B013-96D3-462A-AA32-C224CAD3362A" />
     </informationRequirement>
     <literalExpression id="_CBD30CEB-B119-4631-BDAE-1B5009E2A636" typeRef="number" label="Expense Threshold">
@@ -865,10 +864,6 @@ else
         <di:waypoint x="280" y="40" />
         <di:waypoint x="500" y="-140" />
       </dmndi:DMNEdge>
-      <dmndi:DMNEdge id="_3618461B-D424-4C0E-8F40-66ADBA0F0327" dmnElementRef="_8EDB27F2-226E-4915-94A5-E9F320CA68A2" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_047CE0B1-80E1-499A-8B12-388FDF5653A9">
-        <di:waypoint x="940" y="480" />
-        <di:waypoint x="1180" y="220" />
-      </dmndi:DMNEdge>
       <dmndi:DMNEdge id="_7A72F554-1D66-48C2-BD8C-3066E8B6E06E" dmnElementRef="_80D8FDDF-9626-4D5E-8436-B99CE4D92AD8" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_D9EC2000-3461-423E-A53B-E1B448EF0AEA">
         <di:waypoint x="940" y="480" />
         <di:waypoint x="1060" y="20" />
@@ -916,6 +911,10 @@ else
       <dmndi:DMNEdge id="_CFE53194-F76C-46D8-B062-2B3B85069823" dmnElementRef="_48D9B99F-C67B-4640-B9ED-808A31928C76" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_A69A450E-D82D-4F24-991B-47162D6D6504">
         <di:waypoint x="940" y="480" />
         <di:waypoint x="940" y="20" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1263E510-6A73-49BC-8575-6D567808BB66" dmnElementRef="_69B92DCF-33FB-4121-BC0C-39E9558CDBFE" sourceElement="_40F99915-8D85-4FB3-B07F-4692896D8A4B" targetElement="_047CE0B1-80E1-499A-8B12-388FDF5653A9">
+        <di:waypoint x="940" y="480" />
+        <di:waypoint x="1180" y="220" />
       </dmndi:DMNEdge>
     </dmndi:DMNDiagram>
   </dmndi:DMNDI>

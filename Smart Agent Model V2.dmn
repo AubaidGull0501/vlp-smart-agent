@@ -154,7 +154,7 @@ else
     <informationRequirement id="_2ECE9766-5A8C-462A-98D9-5B584EF9CC12">
       <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
     </informationRequirement>
-    <informationRequirement id="_C7C24CFE-E6F2-40D2-BA80-4BECFE91BC28">
+    <informationRequirement id="_DA996C13-A5C5-44C0-846F-E3B47F9F817A">
       <requiredInput href="#_5D97E501-20D8-4357-AEA8-DB1590510C1B" />
     </informationRequirement>
     <context id="_6C52883D-229D-49CB-A78F-9D338A3645B0" typeRef="Any" label="Vehicle List">
@@ -896,7 +896,7 @@ else if Approval Type in(&quot;Downsell&quot;, &quot;Match&quot;, &quot;Upsell&q
 then
 {
   Approval : &quot;Approve&quot;,
-  Applied Indicator : false,
+  Applied Indicator : true,
   Car Price : Car Approval List[1].Car Price,
   Car ID : Car Approval List[1].Car ID,
   Upsell Downsell : Car Approval List[1].Upsell Downsell
@@ -1169,7 +1169,7 @@ else {
         <di:waypoint x="600" y="300" />
         <di:waypoint x="780" y="100" />
       </dmndi:DMNEdge>
-      <dmndi:DMNEdge id="_AAF6F761-F873-4042-9794-52401B6917E6" dmnElementRef="_C7C24CFE-E6F2-40D2-BA80-4BECFE91BC28" sourceElement="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" targetElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F">
+      <dmndi:DMNEdge id="_2517D0CF-2695-41F7-8884-025BA06F305D" dmnElementRef="_DA996C13-A5C5-44C0-846F-E3B47F9F817A" sourceElement="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" targetElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F">
         <di:waypoint x="1220" y="680" />
         <di:waypoint x="1220" y="460" />
       </dmndi:DMNEdge>
