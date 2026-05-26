@@ -135,12 +135,15 @@ else
          Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
        ) &gt; 0
 then
-   number(
-      Question Response[ Question ID = &quot;Q6 - Down Payment&quot; ][1].Answer
-   )
-   /
-   number(
-      Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
+   decimal(
+      number(
+         Question Response[ Question ID = &quot;Q6 - Down Payment&quot; ][1].Answer
+      )
+      /
+      number(
+         Question Response[ Question ID = &quot;Q5 - Car Price&quot; ][1].Answer
+      ),
+      2
    )
 else
    0</text>
