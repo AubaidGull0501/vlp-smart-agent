@@ -154,7 +154,7 @@ else
     <informationRequirement id="_2ECE9766-5A8C-462A-98D9-5B584EF9CC12">
       <requiredInput href="#_429AD9DA-2FB1-4721-AC84-3245B6753C32" />
     </informationRequirement>
-    <informationRequirement id="_3AFA4DA9-7726-47B8-8E1F-3CED741FB2C7">
+    <informationRequirement id="_C7C24CFE-E6F2-40D2-BA80-4BECFE91BC28">
       <requiredInput href="#_5D97E501-20D8-4357-AEA8-DB1590510C1B" />
     </informationRequirement>
     <context id="_6C52883D-229D-49CB-A78F-9D338A3645B0" typeRef="Any" label="Vehicle List">
@@ -519,7 +519,7 @@ else
     <informationRequirement id="_8745F178-F3FF-4007-AFFA-50CEA51342B9">
       <requiredDecision href="#_0F8D1D7B-4D24-4BD4-872A-F6E880CEF6F4" />
     </informationRequirement>
-    <decisionTable id="_CA250138-61FF-493B-8CC1-2265EA186497" typeRef="string" hitPolicy="FIRST" label="Approval Type">
+    <decisionTable id="_CA250138-61FF-493B-8CC1-2265EA186497" typeRef="string" hitPolicy="ANY" label="Approval Type">
       <input id="_D5525DF6-3AB1-4BC8-A7BD-328D7DBE0155">
         <inputExpression id="_8D332C9A-3D50-4288-8523-A2EFF3DFDC73" typeRef="string">
           <text>Expense Tier</text>
@@ -711,12 +711,12 @@ CustomrEligibilityDT(
     <decisionTable id="_137F9516-F6EF-4BE3-96F8-4FA614F9F45C" typeRef="Any" hitPolicy="FIRST" label="Application Action">
       <input id="_1A748D9A-C812-4383-8FC9-8FDF959B1E6E">
         <inputExpression id="_86C0E35B-CDA6-4D12-B82A-5781CEDB21E0" typeRef="string">
-          <text>Approval Type</text>
+          <text>Customer Elegibility</text>
         </inputExpression>
       </input>
       <input id="_37EA0F4E-AB90-496C-ABB4-8D464EFE7A3A">
         <inputExpression id="_A3DCF5D5-7846-4BA6-875D-918E7E556272" typeRef="string">
-          <text>Customer Elegibility</text>
+          <text>Approval Type</text>
         </inputExpression>
       </input>
       <output id="_C6C5DF98-05FE-4E74-A1DC-A2300D5DD457" name="Message" typeRef="string" />
@@ -892,7 +892,7 @@ then
   ][1].Upsell Downsell
 }
 
-else if Approval Type in [&quot;Downsell&quot;, &quot;Match&quot;, &quot;Upsell&quot;] and Customer Elegibility = &quot;Eligible&quot; and Car Approval List[1].Applied Indicator = true
+else if Approval Type in(&quot;Downsell&quot;, &quot;Match&quot;, &quot;Upsell&quot;) and Customer Elegibility = &quot;Eligible&quot; and Car Approval List[1].Applied Indicator = true
 then
 {
   Approval : &quot;Approve&quot;,
@@ -1092,10 +1092,6 @@ else {
         <di:waypoint x="1100" y="460" />
         <di:waypoint x="1220" y="460" />
       </dmndi:DMNEdge>
-      <dmndi:DMNEdge id="_FDEAF8AC-5BDF-4D2E-9EE4-50AD8F69D872" dmnElementRef="_3AFA4DA9-7726-47B8-8E1F-3CED741FB2C7" sourceElement="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" targetElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F">
-        <di:waypoint x="1220" y="680" />
-        <di:waypoint x="1220" y="460" />
-      </dmndi:DMNEdge>
       <dmndi:DMNEdge id="_D6C48177-937C-49F5-90D2-4B7D5B41A180" dmnElementRef="_F269EB3F-A832-4FCB-8284-E96B01676B21" sourceElement="_D047A8C5-F807-4531-B7F6-ED64ACAE5247" targetElement="_E80CCF75-7F1D-4835-B5A3-625471B111BD">
         <di:waypoint x="780" y="460" />
         <di:waypoint x="780" y="300" />
@@ -1172,6 +1168,10 @@ else {
       <dmndi:DMNEdge id="_625F2755-300B-40C7-B19C-2940CCF7B1D5" dmnElementRef="_86ECB04F-0FEE-426A-82B1-6EE4E42A261C" sourceElement="_8978F781-DF78-4A6C-A6D8-60BF91406ABA" targetElement="_D1315241-4497-4504-81BB-7008A492024E">
         <di:waypoint x="600" y="300" />
         <di:waypoint x="780" y="100" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_AAF6F761-F873-4042-9794-52401B6917E6" dmnElementRef="_C7C24CFE-E6F2-40D2-BA80-4BECFE91BC28" sourceElement="_9C3A6CBD-D8EE-425F-B44D-26B2DA91CAE3" targetElement="_A8CEDCD0-C8B5-43C0-91C3-1770E66DA86F">
+        <di:waypoint x="1220" y="680" />
+        <di:waypoint x="1220" y="460" />
       </dmndi:DMNEdge>
     </dmndi:DMNDiagram>
   </dmndi:DMNDI>
